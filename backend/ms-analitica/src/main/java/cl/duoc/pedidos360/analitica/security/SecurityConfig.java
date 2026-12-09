@@ -13,13 +13,8 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * Reglas de acceso de ms-analitica:
- * <ul>
- * <li>Control de consumidores: scope pedidos360/streaming.admin (la app puede pedirlo) y grupo ADMIN (el usuario
- * puede ejercerlo).</li>
- * <li>Tablero de métricas: grupo ADMIN y scope de lectura de pedidos.</li>
- * <li>Seguimiento: scope de lectura de pedidos; el controlador filtra por dueño.</li>
- * </ul>
+ * Consumidores: scope streaming.admin y ADMIN. Métricas: pedidos.read y ADMIN.
+ * Seguimiento: pedidos.read; el controlador filtra por dueño.
  */
 @Configuration
 public class SecurityConfig {
@@ -35,7 +30,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health/**").permitAll()
-                        // Respuestas de error que Spring arma en /error (si no, un 404 saldría como 403).
+                        // Deja pasar /error para que un 404 no salga como 403.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/api/analitica/consumidores/**").access(AuthorizationManagers.allOf(
                                 AuthorityAuthorizationManager.hasAuthority(SCOPE_ADMIN),

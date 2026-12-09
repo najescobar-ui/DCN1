@@ -21,7 +21,7 @@ export interface CartState {
   lat: number | null
   lon: number | null
   telefono: string
-  /** Apartment, house or reference, appended to the address. */
+  /** Depto, casa o referencia; se agrega a la dirección. */
   detalle: string
 }
 

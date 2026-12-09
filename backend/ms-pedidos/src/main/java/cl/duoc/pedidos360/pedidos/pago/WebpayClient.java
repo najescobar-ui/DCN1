@@ -10,7 +10,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import cl.duoc.pedidos360.pedidos.exception.ServicioNoDisponibleException;
 
-/** Transbank Webpay Plus REST API (v1.2): create a transaction and commit it after the customer pays. */
+/** API REST de Webpay Plus (v1.2): crea y confirma transacciones. */
 @Component
 @EnableConfigurationProperties(PagoProperties.class)
 public class WebpayClient {

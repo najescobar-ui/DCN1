@@ -19,14 +19,8 @@ import cl.duoc.pedidos360.analitica.dto.ConsumidorInfo;
 import cl.duoc.pedidos360.analitica.exception.RecursoNoEncontradoException;
 
 /**
- * Control de los consumidores de esta instancia (los contenedores de @KafkaListener). Permite ver qué partición
- * tiene cada consumidor y cambiar cuántos hay en un grupo:
- * <ul>
- * <li>3 → uno por partición;</li>
- * <li>1 o 2 → Kafka rebalancea y algún consumidor queda con más de una partición;</li>
- * <li>0 → el grupo queda sin miembros: los eventos se siguen acumulando en el tópico y el lag sube. Al volver a
- * encenderlo, el grupo retoma desde su último offset confirmado y se pone al día sin perder nada.</li>
- * </ul>
+ * Controla los consumidores de esta instancia: muestra sus particiones y cambia cuántos hay por grupo.
+ * Con 0 el grupo se detiene y al volver retoma desde su último offset confirmado.
  */
 @Service
 public class ConsumidoresService {

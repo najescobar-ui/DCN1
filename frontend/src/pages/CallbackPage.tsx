@@ -3,7 +3,7 @@ import { useAuth } from 'react-oidc-context'
 import { Link, useNavigate } from 'react-router'
 import { useSession } from '../auth/useSession'
 
-/** Landing route for Cognito's redirect; AuthProvider exchanges the code and validates state/nonce. */
+/** Ruta de retorno de Cognito; AuthProvider canjea el code y valida state/nonce. */
 export function CallbackPage() {
   const auth = useAuth()
   const session = useSession()

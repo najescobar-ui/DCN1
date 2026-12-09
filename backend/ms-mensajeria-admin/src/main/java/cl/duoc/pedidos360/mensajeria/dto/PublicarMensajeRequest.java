@@ -8,12 +8,9 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Mensaje de prueba para verificar una ruta de mensajería.
+ * Mensaje de prueba para verificar una ruta.
  *
- * @param exchange   exchange de destino
- * @param routingKey clave de enrutamiento
- * @param cuerpo     contenido (se envía tal cual, como JSON)
- * @param headers    headers opcionales (por ejemplo x-simular-fallo para la demostración de reintentos)
+ * @param headers opcionales (p. ej. x-simular-fallo para la demo de reintentos)
  */
 public record PublicarMensajeRequest(
         @NotBlank(message = "es obligatorio") @Pattern(regexp = Nombres.PATRON_NOMBRE, message = Nombres.MENSAJE_NOMBRE) String exchange,

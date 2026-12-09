@@ -13,9 +13,8 @@ import cl.duoc.pedidos360.notificaciones.fallido.MensajeFallido;
 import cl.duoc.pedidos360.notificaciones.fallido.MensajeFallidoService;
 
 /**
- * Política común de los listeners de DLQ: registrar el mensaje no entregado (log + tabla mensaje_fallido)
- * y confirmarlo con ACK. Si el registro falla (base de datos caída), se reencola para no perderlo; el
- * delivery-limit de la DLQ corta el bucle si el error no se resuelve.
+ * Listeners de DLQ: guarda el mensaje en mensaje_fallido y hace ACK.
+ * Si falla el registro, lo reencola.
  */
 @Component
 public class RegistradorDlq {

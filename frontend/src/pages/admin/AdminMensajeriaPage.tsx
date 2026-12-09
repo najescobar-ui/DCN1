@@ -24,7 +24,7 @@ import { notify } from "../../utils/notify";
 const REFRESCO_MS = 5000;
 const SUFIJO_DLQ = ".dlq";
 
-/** Mensajes de prueba para la demostración de las rutas, reintentos y DLQ. */
+/** Mensajes de prueba para la demo de rutas, reintentos y DLQ. */
 const PRUEBAS = {
   valido: {
     titulo: "Evento válido",

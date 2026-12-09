@@ -27,8 +27,7 @@ app:
       client-ids: ${COGNITO_CLIENT_ID:CHANGEME}
       default-role: CLIENTE
 
-# Todos los nombres de mensajería en un solo lugar (ver MensajeriaProperties). Las colas, exchanges y
-# bindings se declaran en RabbitConfig a partir de estos valores; ninguna otra clase los escribe a mano.
+# Nombres de mensajería (MensajeriaProperties); RabbitConfig declara todo a partir de aquí.
 mensajeria:
   exchanges:
     eventos: pedidos.eventos        # topic: hechos de negocio

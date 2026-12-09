@@ -40,8 +40,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/productos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/pedidos/*/estado", "/api/pedidos/*/pago")
                                 .hasRole("ADMIN")
-                        // El resto (catálogo, pedidos propios, notificaciones propias) requiere un token válido;
-                        // el microservicio aplica además su scope y las reglas del dueño del recurso.
+                        // El resto requiere token válido; el microservicio aplica su scope y reglas de dueño.
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter))

@@ -14,7 +14,7 @@ interface Prueba {
 
 const ME_URL = `${config.apiUrl}/api/bff/me`
 
-/** Shows the tokens and compares calls with a valid token, without token and with a tampered one. */
+/** Muestra los tokens y compara llamadas con token válido, sin token y adulterado. */
 export function PerfilPage() {
   const session = useSession()
   const [me, setMe] = useState<Usuario | null>(null)
@@ -24,7 +24,7 @@ export function PerfilPage() {
     api.me().then(setMe, () => undefined)
   }, [])
 
-  // Plain fetch (no axios interceptor), so each request carries exactly the headers set here.
+  // fetch directo (sin interceptor) para controlar exactamente los headers.
   const llamar = async (titulo: string, headers: Record<string, string>) => {
     try {
       const res = await fetch(ME_URL, { headers })
@@ -33,7 +33,7 @@ export function PerfilPage() {
       try {
         body = JSON.parse(text)
       } catch {
-        // Keep the raw text.
+        // Se deja el texto crudo.
       }
       setPrueba({ titulo, status: res.status, body })
     } catch (error) {

@@ -27,7 +27,7 @@ public class ItemPedido {
     @Column(name = "producto_id", nullable = false)
     private Long productoId;
 
-    /** Name and price are copied so the order keeps them even if the catalog changes. */
+    /** Copia nombre y precio para conservarlos si cambia el catálogo. */
     @Column(name = "nombre_producto", nullable = false, length = 120)
     private String nombreProducto;
 

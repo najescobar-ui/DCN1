@@ -96,7 +96,7 @@ export function AdminStreamingPage() {
     return () => window.clearInterval(timer)
   }, [cargar, refrescar])
 
-  // El detalle abierto también se mantiene al día (offsets, lag y miembros cambian solos).
+  // El detalle abierto también se refresca (offsets, lag y miembros).
   const topicoAbierto = detalleTopico?.nombre
   const grupoAbierto = detalleGrupo?.id
   useEffect(() => {

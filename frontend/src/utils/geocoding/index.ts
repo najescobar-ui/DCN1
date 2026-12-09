@@ -1,8 +1,4 @@
-/**
- * Address search for the checkout. Uses Mapbox when a public token is configured (good house
- * numbers in Chile) and Photon / OpenStreetMap otherwise or if Mapbox fails. Both providers share
- * the ranking and the "typed address wins" rules below.
- */
+/** Búsqueda de direcciones: Mapbox si hay token; si no (o si falla), Photon / OpenStreetMap. */
 import { config } from '../../config'
 import * as mapbox from './mapbox'
 import * as photon from './photon'
@@ -14,34 +10,33 @@ export interface Lugar {
   etiqueta: string
   lat: number
   lon: number
-  /** House number known by the map for this result, if any. */
+  /** Número de casa que conoce el mapa para este resultado, si hay. */
   numero?: string
   comuna?: string
   calle?: string
-  /** house = exact address, street = a street without number, place = a business or landmark. */
+  /** house = dirección exacta, street = calle sin número, place = local o punto de interés. */
   tipo?: 'house' | 'street' | 'place'
 }
 
-/** Street number typed by the user ("Av. Providencia 1234, Providencia" -> "1234"). */
+/** Número escrito por el usuario ("Av. Providencia 1234, Providencia" -> "1234"). */
 export function numeroEscrito(texto: string): string | undefined {
   return texto.split(',')[0].match(/\d{1,6}[a-zA-Z]?\b/)?.[0]
 }
 
-/** Typed text without the street number: "San Jorge 60, Ñuñoa" -> "San Jorge, Ñuñoa". */
+/** Texto escrito sin el número: "San Jorge 60, Ñuñoa" -> "San Jorge, Ñuñoa". */
 export function sinNumero(texto: string): string {
   const numero = numeroEscrito(texto)
   return numero ? texto.replace(numero, '').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim() : texto
 }
 
 /**
- * Ranks results against what the user typed: exact house number, then the typed comuna,
- * then the typed street name; streets and houses before businesses. Results in a comuna
- * other than the typed one go down.
+ * Ordena por número exacto, comuna y calle escritas; calles y casas antes que locales.
+ * Los resultados de otra comuna bajan.
  */
 export function ordenar(lugares: Lugar[], escrito: string): Lugar[] {
   const numero = numeroEscrito(escrito)?.toLowerCase()
   const texto = normalizar(escrito)
-  // The typed comuna is whatever comes after the number, or after the first comma.
+  // La comuna escrita es lo que sigue al número o a la primera coma.
   const despues = numero ? texto.slice(texto.indexOf(numero) + numero.length) : texto.split(',').slice(1).join(',')
   const comunas = new Set(lugares.map((l) => l.comuna).filter(Boolean).map((c) => normalizar(c!)))
   const comunaEscrita = [...comunas].find((c) => despues.includes(c))
@@ -49,7 +44,7 @@ export function ordenar(lugares: Lugar[], escrito: string): Lugar[] {
   const puntaje = (l: Lugar) => {
     const mismaCalle = !!l.calle && !!calleEscrita && normalizar(l.calle).includes(calleEscrita)
     let p = 0
-    // A matching number only counts on the typed street ("Jorge Monckeberg 60" is not "San Jorge 60").
+    // El número solo cuenta en la calle escrita ("Jorge Monckeberg 60" no es "San Jorge 60").
     if (numero && mismaCalle && l.numero?.toLowerCase() === numero) p += 4
     if (comunaEscrita && l.comuna) p += normalizar(l.comuna) === comunaEscrita ? 3 : -3
     if (mismaCalle) p += 2
@@ -67,7 +62,7 @@ export const proveedor = config.mapboxToken ? 'mapbox' : 'photon'
 const unicos = (lugares: Lugar[]) =>
   lugares.filter((l, i, all) => all.findIndex((o) => o.etiqueta === l.etiqueta || (o.lat === l.lat && o.lon === l.lon)) === i)
 
-/** Photon: the full text finds exact houses, the text without number finds the street when OSM lacks the house. */
+/** Photon: el texto completo encuentra casas exactas; sin número, la calle si OSM no tiene la casa. */
 async function buscarEnPhoton(texto: string, signal?: AbortSignal): Promise<Lugar[]> {
   const consultas = [texto]
   if (numeroEscrito(texto)) consultas.push(sinNumero(texto))
@@ -79,7 +74,7 @@ export async function buscarDirecciones(texto: string, signal?: AbortSignal): Pr
   if (config.mapboxToken) {
     resultados = await mapbox.buscar(texto, config.mapboxToken, signal).catch((error: unknown) => {
       if ((error as Error).name === 'AbortError') throw error
-      return [] // quota, network or token problem: fall back to Photon
+      return [] // cuota, red o token: se usa Photon
     })
   }
   if (resultados.length === 0) {
@@ -97,9 +92,8 @@ export async function direccionEn(lat: number, lon: number): Promise<Lugar | nul
 }
 
 /**
- * What the user typed wins: OpenStreetMap has few house numbers in Chile, so when the chosen
- * result does not have the typed number we keep the typed street and number, add the comuna
- * from the result, and only use its coordinates to place the pin.
+ * Manda lo escrito: OSM tiene pocos números en Chile, así que si el resultado no trae el número
+ * se mantienen calle y número escritos, con la comuna y coordenadas del resultado.
  */
 export function combinarDireccion(escrito: string, lugar: Lugar): { direccion: string; exacta: boolean } {
   const numero = numeroEscrito(escrito)
@@ -107,7 +101,7 @@ export function combinarDireccion(escrito: string, lugar: Lugar): { direccion: s
     return { direccion: lugar.etiqueta, exacta: true }
   }
   const calle = escrito.split(',')[0].trim()
-  // Only text after the number counts as a typed comuna ("Providencia 1234" is a street in Providencia).
+  // Solo el texto después del número cuenta como comuna ("Providencia 1234" es una calle de Providencia).
   const despuesDelNumero = normalizar(calle.slice(calle.indexOf(numero) + numero.length))
   const comuna = lugar.comuna && !despuesDelNumero.includes(normalizar(lugar.comuna)) ? lugar.comuna : undefined
   return { direccion: comuna ? `${calle}, ${comuna}` : calle, exacta: false }

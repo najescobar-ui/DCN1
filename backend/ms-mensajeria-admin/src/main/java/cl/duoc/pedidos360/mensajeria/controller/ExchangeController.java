@@ -19,15 +19,7 @@ import cl.duoc.pedidos360.mensajeria.service.RabbitAdminService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
-/**
- * Exchanges.
- * <pre>
- * GET    /api/mensajeria/exchanges           lista
- * GET    /api/mensajeria/exchanges/{nombre}  detalle
- * POST   /api/mensajeria/exchanges           crea (201)
- * DELETE /api/mensajeria/exchanges/{nombre}  elimina (204)
- * </pre>
- */
+/** Exchanges: lista, detalle, creación y eliminación. */
 @RestController
 @RequestMapping("/api/mensajeria/exchanges")
 public class ExchangeController {

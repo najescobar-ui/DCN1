@@ -69,7 +69,7 @@ class MsPedidosApplicationTests {
     @Autowired
     private EmbeddedKafkaBroker broker;
 
-    /** Al crear un pedido se publica PEDIDO_CREADO en Kafka, con el id del pedido como key y sus líneas. */
+    /** Crear un pedido publica PEDIDO_CREADO en Kafka con el id como key. */
     @Test
     void crearPedidoPublicaElEventoEnKafkaConElPedidoComoKey() throws Exception {
         Map<String, Object> props = KafkaTestUtils.consumerProps(broker, "prueba-productor", false);
@@ -79,7 +79,7 @@ class MsPedidosApplicationTests {
             mvc.perform(post("/api/pedidos").contentType(MediaType.APPLICATION_JSON).content(PEDIDO).with(cliente("kafka")))
                     .andExpect(status().isCreated());
             String id = repository.findAll().getFirst().getId().toString();
-            // Otras pruebas también crean pedidos: se busca el evento de este.
+            // Busca el evento de este pedido entre los de otras pruebas.
             ConsumerRecord<String, String> r = null;
             for (int i = 0; i < 10 && r == null; i++) {
                 for (ConsumerRecord<String, String> x : KafkaTestUtils.getRecords(consumer, Duration.ofSeconds(2))) {

@@ -26,7 +26,7 @@ export function CarritoPage() {
   const [metodo, setMetodo] = useState<MetodoPago>('TARJETA')
   const [enviando, setEnviando] = useState(false)
   const [intento, setIntento] = useState(false)
-  // Solo se permite un pedido en curso: si hay uno, el carrito lo avisa y no deja confirmar.
+  // Solo un pedido en curso a la vez: si hay uno, no deja confirmar.
   const [enCurso, setEnCurso] = useState<Pedido | null>(null)
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function CarritoPage() {
     )
   }, [])
 
-  // Prefill the phone registered in Cognito (ID token claim) the first time.
+  // Precarga el teléfono de Cognito (claim del ID token) la primera vez.
   const telefonoCuenta = session.idClaims?.phone_number as string | undefined
   useEffect(() => {
     if (!cart.telefono && telefonoCuenta) cart.setTelefono(formatearTelefono(telefonoCuenta))

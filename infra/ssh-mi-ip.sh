@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Autoriza SSH (puerto 22) desde tu IP pública actual en el security group de la EC2.
-# Hace falta cuando cambias de red: sin esto, 05-deploy-backend.sh no puede conectarse.
+# Abre SSH (22) desde la IP pública actual en el SG de la EC2.
+# Necesario al cambiar de red para que 05-deploy-backend.sh conecte.
 source "$(dirname "$0")/lib.sh"
 MI_IP=$(curl -s https://checkip.amazonaws.com)
 log "SSH desde $MI_IP/32"

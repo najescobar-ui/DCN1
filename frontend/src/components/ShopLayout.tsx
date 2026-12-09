@@ -18,7 +18,7 @@ export function ShopLayout() {
   const [query, setQuery] = useState(params.get('q') ?? '')
   const menu = useRef<HTMLDetailsElement>(null)
 
-  // Close the user menu on navigation.
+  // Cierra el menú de usuario al navegar.
   useEffect(() => {
     menu.current?.removeAttribute('open')
   }, [location.pathname])

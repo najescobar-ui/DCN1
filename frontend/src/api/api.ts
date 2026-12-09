@@ -36,7 +36,7 @@ import type {
   Usuario,
 } from './models'
 
-/** All calls go to API Gateway; the request interceptor adds the access token. */
+/** Todas las llamadas van a API Gateway; el interceptor agrega el access token. */
 export const api = {
   resumen: () => http.get<Resumen>('/bff/resumen').then((r) => r.data),
   me: () => http.get<Usuario>('/bff/me').then((r) => r.data),
@@ -63,7 +63,7 @@ export const api = {
   notificaciones: () => http.get<Notificacion[]>('/notificaciones').then((r) => r.data),
   comprobantes: () => http.get<Comprobante[]>('/comprobantes').then((r) => r.data),
   auditoria: () => http.get<RegistroAuditoria[]>('/auditoria').then((r) => r.data),
-  // Mensajes no entregados registrados por los listeners de las DLQ (solo ADMIN, scope mensajeria.admin).
+  // Mensajes caídos en las DLQ (solo ADMIN, scope mensajeria.admin).
   fallidos: () => http.get<MensajeFallido[]>('/mensajes-fallidos').then((r) => r.data),
   reprocesarFallido: (id: number) =>
     http.post<MensajeFallido>(`/mensajes-fallidos/${id}/reprocesar`).then((r) => r.data),
@@ -92,7 +92,7 @@ export const api = {
       http.post<{ messageId: string }>('/mensajeria/messages', body).then((r) => r.data),
   },
 
-  // Lo que producen los consumidores Kafka (ms-analitica): el tablero solo ADMIN, el seguimiento el dueño.
+  // Salidas de los consumidores Kafka (ms-analitica): tablero solo ADMIN, seguimiento el dueño.
   analitica: {
     metricas: () => http.get<TableroVentas>('/analitica/metricas').then((r) => r.data),
     seguimiento: () => http.get<SeguimientoPedido[]>('/analitica/seguimiento').then((r) => r.data),

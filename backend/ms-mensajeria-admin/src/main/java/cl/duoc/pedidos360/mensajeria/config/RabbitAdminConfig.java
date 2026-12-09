@@ -8,10 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 
-/**
- * Infraestructura del administrador: RabbitAdmin (protocolo AMQP, para declarar y eliminar) y un cliente
- * HTTP de la API de management (para consultar). Solo RabbitAdminService los usa.
- */
+/** RabbitAdmin (AMQP) para escribir y cliente HTTP de management para leer. */
 @Configuration
 @EnableConfigurationProperties(AdminProperties.class)
 public class RabbitAdminConfig {
@@ -19,7 +16,7 @@ public class RabbitAdminConfig {
     @Bean
     RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
         RabbitAdmin admin = new RabbitAdmin(connectionFactory);
-        // Si una declaración falla (por ejemplo, parámetros distintos a los existentes), se informa al llamador.
+        // Propaga al llamador las declaraciones que fallan.
         admin.setIgnoreDeclarationExceptions(false);
         return admin;
     }

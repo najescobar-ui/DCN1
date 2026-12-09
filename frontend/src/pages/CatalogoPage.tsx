@@ -24,7 +24,7 @@ export function CatalogoPage() {
   const query = params.get('q') ?? ''
 
   useEffect(() => {
-    // Menu order: by category, then as loaded in the catalog.
+    // Orden del menú: por categoría y luego según el catálogo.
     api.productos().then((lista) => setProductos([...lista].sort((a, b) => rank(a.categoria) - rank(b.categoria) || a.id - b.id)), () => setProductos([]))
   }, [])
 

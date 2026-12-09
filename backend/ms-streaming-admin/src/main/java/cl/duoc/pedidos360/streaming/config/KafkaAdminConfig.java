@@ -10,9 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.core.KafkaAdmin;
 
-/**
- * Cliente de administración de Kafka. Lo usa solo KafkaAdminService; los controladores no lo conocen.
- */
+/** Cliente Admin de Kafka; solo lo usa KafkaAdminService. */
 @Configuration
 @EnableConfigurationProperties(StreamingAdminProperties.class)
 public class KafkaAdminConfig {

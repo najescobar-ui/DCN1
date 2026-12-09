@@ -28,7 +28,7 @@ public class Producto {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal precio;
 
-    /** Price before the current discount; null when the product is not on sale. */
+    /** Precio antes del descuento; null si no está en oferta. */
     @Column(name = "precio_anterior", precision = 12, scale = 2)
     private BigDecimal precioAnterior;
 

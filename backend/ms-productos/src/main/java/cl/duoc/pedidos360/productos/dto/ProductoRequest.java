@@ -18,7 +18,7 @@ public record ProductoRequest(
         @NotNull @Min(0) Integer stock,
         @Size(max = 300) String imagenUrl) {
 
-    /** A previous price only makes sense when it is higher than the current one. */
+    /** El precio anterior solo vale si es mayor al actual. */
     @AssertTrue(message = "precioAnterior debe ser mayor que precio")
     public boolean isPrecioAnteriorValido() {
         return precioAnterior == null || precio == null || precioAnterior.compareTo(precio) > 0;

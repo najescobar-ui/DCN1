@@ -24,12 +24,8 @@ import cl.duoc.pedidos360.analitica.evento.MetricaVentas;
 import cl.duoc.pedidos360.analitica.evento.ValidadorActividad;
 
 /**
- * Las proyecciones viven en memoria. Al arrancar se reconstruyen releyendo los tópicos desde el inicio de lo
- * retenido: es la ventaja de un log frente a una cola, donde lo consumido ya no existe.
- *
- * La relectura usa un consumidor sin grupo (assign, no subscribe), así no mueve los offsets de ningún consumer
- * group. Cuando termina, arranca los listeners, que retoman desde su offset confirmado; lo que se relea dos veces
- * lo descartan las proyecciones por eventoId.
+ * Reconstruye las proyecciones al arrancar releyendo los tópicos sin consumer group (assign).
+ * Al terminar inicia los listeners; los duplicados se descartan por eventoId.
  */
 @Component
 public class RehidratadorProyecciones {
@@ -93,7 +89,7 @@ public class RehidratadorProyecciones {
             while (!alcanzado(consumer, fin) && Instant.now().isBefore(limite)) {
                 for (ConsumerRecord<Object, Object> r : consumer.poll(Duration.ofMillis(500))) {
                     if (r.value() == null) {
-                        continue; // ilegible: ya quedó en la DLT cuando lo leyó el consumer group
+                        continue; // ilegible: ya está en la DLT
                     }
                     try {
                         aplicar.accept(r);

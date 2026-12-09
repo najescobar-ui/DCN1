@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# EC2 host for the three microservices (Amazon Linux 2023 + Corretto 21) with an Elastic IP,
-# so API Gateway integrations survive the lab stopping/starting the instance.
+# EC2 de los tres microservicios (AL2023 + Corretto 21) con Elastic IP,
+# para que API Gateway siga apuntando bien tras reiniciar el lab.
 source "$(dirname "$0")/lib.sh"
 
 KEY_FILE="$HOME/.ssh/$PROJECT-dce1.pem"

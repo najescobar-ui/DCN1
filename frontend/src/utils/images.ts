@@ -1,4 +1,4 @@
-/** Images bundled with the frontend (public/img). */
+/** Imágenes incluidas en el frontend (public/img). */
 export const PRODUCT_IMAGES = [
   '/img/productos/hamburguesa-queso.jpg',
   '/img/productos/hamburguesa-smash.jpg',

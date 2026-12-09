@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import cl.duoc.pedidos360.productos.model.Producto;
 import cl.duoc.pedidos360.productos.repository.ProductoRepository;
 
-/** Loads the demo catalog the first time the database is empty. Images are served by the frontend. */
+/** Carga el catálogo de demo si la base está vacía; las imágenes las sirve el frontend. */
 @Configuration
 public class DataSeeder {
 

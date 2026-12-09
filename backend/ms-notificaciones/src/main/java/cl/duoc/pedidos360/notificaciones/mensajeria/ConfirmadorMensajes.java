@@ -18,17 +18,8 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Política de confirmación común a todos los consumidores (los listeners usan AcknowledgeMode.MANUAL).
- *
- * <ul>
- * <li><b>Procesado bien</b> → basicAck: RabbitMQ borra el mensaje.</li>
- * <li><b>Mensaje inválido</b> (JSON ilegible o sin datos obligatorios) → basicNack sin reencolar: va directo
- * a la DLQ, porque reintentarlo daría el mismo error.</li>
- * <li><b>Error recuperable</b> (base de datos caída, fallo puntual) → basicNack reencolando, hasta
- * {@code max-intentos}. El intento se lee del header x-delivery-count que agregan las colas quorum.</li>
- * <li><b>Reintentos agotados</b> → basicNack sin reencolar: va a la DLQ.</li>
- * </ul>
- * Cada decisión queda en el log con la cola, el intento y el motivo.
+ * ACK/NACK común de los consumidores: OK hace ACK; inválido o sin reintentos va a la DLQ;
+ * error recuperable se reencola hasta max-intentos.
  */
 @Component
 public class ConfirmadorMensajes {
@@ -44,12 +35,7 @@ public class ConfirmadorMensajes {
         this.props = props;
     }
 
-    /**
-     * Convierte el mensaje, ejecuta la lógica del consumidor y confirma o rechaza según el resultado.
-     *
-     * @param consumidor nombre para los logs
-     * @param logica     trabajo del consumidor; lanza excepción si no pudo completarlo
-     */
+    /** Convierte el mensaje, ejecuta la lógica y confirma o rechaza según el resultado. */
     public void procesar(String consumidor, Message mensaje, Channel canal, Consumer<EventoPedido> logica)
             throws IOException {
         MessageProperties propiedades = mensaje.getMessageProperties();
@@ -93,7 +79,7 @@ public class ConfirmadorMensajes {
         return evento;
     }
 
-    /** Número de intento (1 = primera entrega). Las colas quorum cuentan las entregas fallidas en x-delivery-count. */
+    /** Número de intento (1 = primera entrega), según x-delivery-count. */
     static int intento(MessageProperties propiedades) {
         Object conteo = propiedades.getHeader("x-delivery-count");
         if (conteo instanceof Number n) {

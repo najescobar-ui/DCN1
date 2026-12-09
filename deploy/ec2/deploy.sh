@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the three services and installs them on the EC2 host as systemd units.
-# Usage: EC2_HOST=ec2-user@<public-dns> SSH_KEY=~/.ssh/labsuser.pem RDS_HOST=<endpoint> ./deploy/ec2/deploy.sh
+# Compila los tres servicios y los instala en la EC2 como unidades systemd.
+# Uso: EC2_HOST=ec2-user@<public-dns> SSH_KEY=~/.ssh/labsuser.pem RDS_HOST=<endpoint> ./deploy/ec2/deploy.sh
 set -euo pipefail
 
 : "${EC2_HOST:?EC2_HOST is required}"
@@ -26,7 +26,7 @@ set -euo pipefail
 for svc in ${SERVICES[*]}; do
   sudo mv /tmp/pedidos360-\$svc.service /etc/systemd/system/
 done
-# Per-service database URL
+# URL de base de datos por servicio
 for pair in ms-productos:productos ms-pedidos:pedidos; do
   svc=\${pair%%:*}; db=\${pair##*:}
   sudo mkdir -p /etc/systemd/system/pedidos360-\$svc.service.d

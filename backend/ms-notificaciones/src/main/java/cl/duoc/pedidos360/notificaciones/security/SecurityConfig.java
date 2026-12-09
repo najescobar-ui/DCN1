@@ -27,7 +27,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health/**").permitAll()
                         // Respuestas de error (404, 409) que Spring arma en /error: si no, saldrían como 403.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        // Mensajes no entregados: mismo scope que la administración de RabbitMQ (y rol ADMIN en el controller).
+                        // Mensajes fallidos: scope de admin de mensajería (y rol ADMIN en el controller).
                         .requestMatchers("/api/mensajes-fallidos/**").hasAuthority("SCOPE_pedidos360/mensajeria.admin")
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAuthority("SCOPE_pedidos360/pedidos.read")
                         .anyRequest().denyAll())

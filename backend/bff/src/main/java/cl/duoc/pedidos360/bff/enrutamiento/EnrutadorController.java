@@ -23,12 +23,8 @@ import cl.duoc.pedidos360.bff.exception.ServicioNoDisponibleException;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Punto de entrada único del backend: API Gateway entrega aquí todas las rutas /api/** y el BFF las reenvía
- * al microservicio que corresponde. Antes de llegar aquí, Spring Security ya validó el JWT (firma, issuer,
- * audience, vigencia) y la autorización por rol. El token se reenvía tal cual (token relay), así cada
- * microservicio vuelve a validarlo y aplica sus propias reglas de negocio.
- *
- * Las rutas /api/bff/* las atiende el propio BFF (BffController): Spring elige el mapeo más específico.
+ * Punto de entrada único: reenvía /api/** al microservicio según el prefijo, con el mismo JWT.
+ * Las rutas /api/bff/* las atiende BffController.
  */
 @RestController
 @EnableConfigurationProperties(EnrutamientoProperties.class)
@@ -46,7 +42,7 @@ public class EnrutadorController {
 
     public EnrutadorController(EnrutamientoProperties props) {
         this.props = props;
-        // Sin seguir redirecciones: el retorno de Webpay responde 302 hacia el sitio y debe llegar al navegador.
+        // Sin seguir redirecciones: el 302 de Webpay debe llegar al navegador.
         this.http = HttpClient.newBuilder()
                 .connectTimeout(props.timeout())
                 .followRedirects(HttpClient.Redirect.NEVER)

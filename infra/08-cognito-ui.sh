@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies the Pedidos360 look (colors + logo) to the Cognito hosted UI.
+# Aplica colores y logo de Pedidos360 a la hosted UI de Cognito.
 source "$(dirname "$0")/lib.sh"
 log "Hosted UI customization"
 aws cognito-idp set-ui-customization --user-pool-id "$USER_POOL_ID" --client-id "$COGNITO_CLIENT_ID" \

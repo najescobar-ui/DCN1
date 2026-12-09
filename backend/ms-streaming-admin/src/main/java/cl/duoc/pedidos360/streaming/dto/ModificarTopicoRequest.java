@@ -4,9 +4,7 @@ import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
-/**
- * Cambios de configuración de un tópico; solo se aplican los campos que vienen.
- */
+/** Cambios de configuración; solo se aplican los campos enviados. */
 public record ModificarTopicoRequest(
         @Min(value = 60_000, message = "debe ser de al menos 1 minuto") @Max(value = 2_592_000_000L, message = "no puede superar 30 días") Long retencionMs,
         @Min(value = 1_048_576, message = "debe ser de al menos 1 MiB") @Max(value = 1_073_741_824L, message = "no puede superar 1 GiB") Long retencionBytes,

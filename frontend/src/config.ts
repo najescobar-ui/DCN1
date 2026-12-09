@@ -1,14 +1,14 @@
 const env = import.meta.env
 
 export const config = {
-  /** API Gateway base URL; empty in local development (Vite proxy). */
+  /** URL base de API Gateway; vacía en local (proxy de Vite). */
   apiUrl: env.VITE_API_URL ?? '',
-  /** Optional Mapbox public token (pk.*) for address search and map tiles; OpenStreetMap is used without it. */
+  /** Token público de Mapbox (pk.*), opcional; sin él se usa OpenStreetMap. */
   mapboxToken: env.VITE_MAPBOX_TOKEN ?? '',
   cognito: {
-    /** User pool issuer; OIDC discovery lives at {authority}/.well-known/openid-configuration. */
+    /** Issuer del user pool; el discovery OIDC está en {authority}/.well-known/openid-configuration. */
     authority: env.VITE_COGNITO_AUTHORITY,
-    /** Hosted UI domain, used for sign-up and logout. */
+    /** Dominio del hosted UI, para registro y logout. */
     domain: env.VITE_COGNITO_DOMAIN,
     clientId: env.VITE_COGNITO_CLIENT_ID,
     scope: env.VITE_COGNITO_SCOPE,

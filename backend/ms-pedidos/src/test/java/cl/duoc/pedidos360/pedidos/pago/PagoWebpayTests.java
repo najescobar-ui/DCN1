@@ -78,7 +78,7 @@ class PagoWebpayTests {
         given(webpay.confirmar(TOKEN)).willReturn(new WebpayClient.Resultado("AUTHORIZED", 0, "1213",
                 "P360-" + id + "-x", 25980L, new WebpayClient.CardDetail("6623")));
 
-        // Public route: Webpay sends the browser without a bearer token.
+        // Ruta pública: Webpay redirige el navegador sin token.
         mvc.perform(post("/api/pagos/webpay/retorno").param("token_ws", TOKEN))
                 .andExpect(status().isSeeOther())
                 .andExpect(header().string("Location", "https://front.test/pedidos?pago=aprobado&pedido=" + id));

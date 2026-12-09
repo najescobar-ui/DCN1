@@ -27,10 +27,7 @@ export function horaVentana(m: MetricaVentas): string {
   return new Date(m.inicio).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })
 }
 
-/**
- * Las últimas `n` ventanas de un minuto hasta `ahora`, rellenando con cero los minutos sin eventos, para que el
- * gráfico muestre el tiempo real y no solo los minutos con actividad.
- */
+/** Últimas `n` ventanas de un minuto hasta `ahora`, con cero en los minutos sin eventos. */
 export function serieDeVentanas(ventanas: MetricaVentas[], n: number, ahora: number): { inicio: number; pedidos: number; monto: number }[] {
   const porInicio = new Map(ventanas.map((v) => [new Date(v.inicio).getTime(), v]))
   const fin = ahora - (ahora % 60_000)

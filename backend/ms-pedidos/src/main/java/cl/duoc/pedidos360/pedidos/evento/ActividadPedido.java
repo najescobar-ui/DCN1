@@ -8,17 +8,15 @@ import java.util.UUID;
 import cl.duoc.pedidos360.pedidos.model.Pedido;
 
 /**
- * Evento de dominio para el streaming (tópico pedidos.actividad, key = pedidoId). A diferencia de EventoPedido,
- * que avisa un hecho a RabbitMQ, este es una fotografía completa del pedido, con sus líneas: queda retenido en el
- * log y cualquier consumidor, presente o futuro, puede releerlo y reconstruir su propia vista.
+ * Evento de streaming (pedidos.actividad, key = pedidoId) con la foto completa del pedido.
  *
- * @param eventoId   identificador único; permite a los consumidores descartar duplicados
- * @param version    versión del esquema, para evolucionarlo sin romper a los consumidores
+ * @param eventoId   id único para descartar duplicados
+ * @param version    versión del esquema
  * @param tipo       qué pasó
- * @param pedidoId   pedido afectado y key del mensaje: todos sus eventos van a la misma partición, en orden
- * @param clienteId  sub de Cognito del dueño (el seguimiento solo se muestra a él)
- * @param items      líneas del pedido, para las métricas por producto
- * @param ocurridoEn cuándo pasó (las métricas se agrupan por este tiempo, no por el de llegada)
+ * @param pedidoId   key del mensaje: mismo pedido, misma partición
+ * @param clienteId  sub de Cognito del dueño
+ * @param items      líneas del pedido
+ * @param ocurridoEn cuándo pasó
  * @param origen     microservicio que lo publica
  */
 public record ActividadPedido(

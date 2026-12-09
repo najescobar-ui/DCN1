@@ -22,7 +22,7 @@ import cl.duoc.pedidos360.pedidos.model.ItemPedido;
 import cl.duoc.pedidos360.pedidos.model.MetodoPago;
 import cl.duoc.pedidos360.pedidos.model.Pedido;
 
-/** Key, tópico y contenido del evento de streaming; un Kafka caído no propaga el error al pedido. */
+/** Key, tópico y contenido del evento; un Kafka caído no afecta al pedido. */
 class PublicadorEventosKafkaTests {
 
     @SuppressWarnings("unchecked")

@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# Despliega deploy/mensajeria en la EC2 de mensajería: compila los dos microservicios, copia el compose,
-# escribe el .env y la cookie de Erlang (fuera de git) y ejecuta docker compose up.
-# SOLO_RABBIT=1 levanta únicamente los dos nodos RabbitMQ (sin compilar Java).
-# RECREAR_COLAS=1 borra las 6 colas antes de levantar ms-notificaciones, que las vuelve a declarar. Hace falta
-# cuando cambian sus argumentos (TTL, largo máximo, DLX): RabbitMQ no permite redeclarar una cola con otros.
+# Despliega deploy/mensajeria: compila, copia compose, .env y cookie Erlang, y levanta.
+# SOLO_RABBIT=1: solo los nodos RabbitMQ.
+# RECREAR_COLAS=1: borra las 6 colas para redeclararlas con otros argumentos (TTL, DLX).
 source "$(dirname "$0")/lib.sh"
 export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}
 ROOT="$INFRA_DIR/.."
@@ -48,8 +46,7 @@ DB_URL=jdbc:postgresql://$RDS_HOST:5432/mensajeria
 DB_USER=$DB_USER
 DB_PASSWORD=$DB_PASSWORD
 ENV
-# La cookie es el secreto compartido que permite a los dos nodos unirse al mismo clúster.
-# RabbitMQ exige que pertenezca a su usuario (uid 999) y que nadie más pueda leerla.
+# Cookie compartida del clúster; debe ser del uid 999 y solo legible por él.
 "${SSH[@]}" "sudo sh -c 'printf %s $MQ_ERLANG_COOKIE > /opt/pedidos360-mq/secrets/erlang.cookie && \
   chown 999:999 /opt/pedidos360-mq/secrets/erlang.cookie && chmod 400 /opt/pedidos360-mq/secrets/erlang.cookie'"
 

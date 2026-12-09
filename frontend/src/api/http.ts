@@ -13,7 +13,7 @@ const MESSAGES: Record<number, string> = {
 
 export const http = axios.create({ baseURL: `${config.apiUrl}/api` })
 
-/** Request interceptor: attaches the Bearer access token to every call to our API. */
+/** Agrega el Bearer access token a cada llamada a la API. */
 http.interceptors.request.use(async (request) => {
   const user = await userManager.getUser()
   if (user?.access_token && !user.expired) {
@@ -22,7 +22,7 @@ http.interceptors.request.use(async (request) => {
   return request
 })
 
-/** Response interceptor: shows the backend error (problem+json "detail" when available). */
+/** Muestra el error del backend ("detail" de problem+json si viene). */
 http.interceptors.response.use(
   (response) => response,
   (error: AxiosError<{ detail?: string }>) => {

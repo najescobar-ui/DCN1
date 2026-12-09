@@ -15,11 +15,8 @@ import cl.duoc.pedidos360.analitica.service.ConsumidoresService;
 import jakarta.validation.Valid;
 
 /**
- * Consumidores de esta instancia (exige scope streaming.admin y grupo ADMIN).
- * <pre>
- * GET /api/analitica/consumidores        grupos, consumidores activos y particiones de cada uno
- * PUT /api/analitica/consumidores/{id}   {"consumidores": 0..3}: detiene, achica o agranda el grupo
- * </pre>
+ * Lista los grupos de consumidores y cambia cuántos hay en cada uno (0 a 3).
+ * Exige scope streaming.admin y grupo ADMIN.
  */
 @RestController
 @RequestMapping("/api/analitica/consumidores")

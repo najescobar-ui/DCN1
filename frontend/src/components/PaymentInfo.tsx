@@ -2,7 +2,7 @@ import { EMPRESA, TARJETA_PRUEBA, whatsappLink } from '../config/empresa'
 import { clp } from '../utils/format'
 import { WhatsappIcon } from './icons'
 
-/** Fictitious company bank details plus a WhatsApp button to send the receipt. */
+/** Datos bancarios ficticios y botón de WhatsApp para enviar el comprobante. */
 export function DatosTransferencia({ codigo, total }: { codigo?: string; total?: number }) {
   const mensaje = codigo
     ? `Hola Pedidos360, envío el comprobante de transferencia del pedido ${codigo} por ${clp(total)}.`

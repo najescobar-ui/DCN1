@@ -7,17 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
-/**
- * Declaración de los tópicos. KafkaAdmin los crea al arrancar si no existen y, si existen con otra configuración
- * (retención, cleanup policy, min.insync.replicas), la corrige (spring.kafka.admin.modify-topic-configs). Así la
- * configuración de los tópicos vive en application.yml y se aplica sola en cualquier ambiente.
- *
- * <pre>
- * pedidos.actividad      3 particiones · 3 réplicas · delete 7 días        eventos de dominio (key = pedidoId)
- * ventas.metricas        3 particiones · 3 réplicas · compact,delete 24 h  métricas por ventana (key = ventana)
- * pedidos.actividad.DLT  3 particiones · 3 réplicas · delete 14 días       eventos que no se pudieron procesar
- * </pre>
- */
+/** Declara los tópicos; KafkaAdmin los crea o corrige al arrancar según application.yml. */
 @Configuration
 @EnableConfigurationProperties(StreamingProperties.class)
 public class KafkaTopicosConfig {

@@ -11,7 +11,7 @@ spring:
       fail-fast: false
       auto-create: false
     producer:
-      # Solo publica eventos de prueba para la demo (POST /api/streaming/events), como texto JSON.
+      # Solo publica eventos de prueba de la demo, como texto JSON.
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
       acks: all
@@ -29,8 +29,8 @@ streaming:
   admin:
     # Tiempo máximo de cada operación contra el clúster.
     timeout: 10s
-    # Tópicos y grupos de los que depende el sistema: se pueden ver y ajustar, pero no eliminar ni resetear
-    # desde la API (los grupos sí se pueden resetear si están detenidos).
+    # Tópicos y grupos del sistema: se ven y ajustan, pero no se eliminan.
+    # Los grupos solo se resetean si están detenidos.
     topicos-protegidos:
       - pedidos.actividad
       - ventas.metricas

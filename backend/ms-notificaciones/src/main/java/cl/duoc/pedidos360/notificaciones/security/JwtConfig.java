@@ -17,10 +17,7 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 @EnableConfigurationProperties(CognitoProperties.class)
 public class JwtConfig {
 
-    /**
-     * Verifies the RS256 signature against the user pool JWKS (fetched lazily and cached),
-     * then checks exp/nbf, issuer, client id and that it is an access token.
-     */
+    /** Valida la firma del JWT con el JWKS de Cognito, más exp, issuer, client id y tipo de token. */
     @Bean
     JwtDecoder jwtDecoder(CognitoProperties cognito) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder
