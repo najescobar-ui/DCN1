@@ -4,8 +4,8 @@ Proyecto de **Desarrollo Cloud Native I (DSY1107)**. Sistema de pedidos de comid
 
 | | |
 |---|---|
-| **Sitio** | https://main.d2qo8qyz4j8aoc.amplifyapp.com |
-| **API** | https://w7q276u1ka.execute-api.us-east-1.amazonaws.com (todas las rutas exigen un JWT de Cognito) |
+| **Sitio** | https://main.d29t60cbq0fwwp.amplifyapp.com |
+| **API** | https://i6i4pt46ld.execute-api.us-east-1.amazonaws.com (todas las rutas exigen un JWT de Cognito) |
 | **Usuarios de prueba** | Se entregan al docente por AVA o correo. También se puede crear una cuenta desde el sitio. |
 
 > Por autorización del docente se usa **Amazon Cognito** en lugar de Azure AD (MSAL). El frontend está hecho en **React** en lugar de Angular: `react-oidc-context` (sobre `oidc-client-ts`) cumple el rol de MSAL con el flujo Authorization Code + PKCE, un guard de rutas (`ProtectedRoute`), un interceptor de axios que adjunta el token y la lectura de roles y scopes desde los claims.

@@ -72,15 +72,15 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://w7q276u1ka.execute-api.us-east-1.amazonaws.com"
+      "value": "https://i6i4pt46ld.execute-api.us-east-1.amazonaws.com"
     },
     {
       "key": "cognitoDomain",
-      "value": "https://pedidos360-1faaad.auth.us-east-1.amazoncognito.com"
+      "value": "https://pedidos360-7bab01.auth.us-east-1.amazoncognito.com"
     },
     {
       "key": "clientId",
-      "value": "1fm3c75a4j7r0u84gudjcg28ki"
+      "value": "140qsf4ps74u7vmjkvq9hckj1v"
     },
     {
       "key": "cola",
