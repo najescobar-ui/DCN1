@@ -18,8 +18,8 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 public class JwtConfig {
 
     /**
-     * Verifies the RS256 signature against the user pool JWKS (fetched lazily and cached),
-     * then checks exp/nbf, issuer, client id and that it is an access token.
+     * Valida la firma RS256 con el JWKS del user pool (en caché),
+     * luego exp/nbf, issuer, client id y que sea access token.
      */
     @Bean
     JwtDecoder jwtDecoder(CognitoProperties cognito) {

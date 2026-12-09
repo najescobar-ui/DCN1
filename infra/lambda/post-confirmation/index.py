@@ -1,5 +1,4 @@
-"""Cognito post confirmation trigger: every self-registered user joins the CLIENTE group,
-so their tokens carry cognito:groups like the users created by an admin."""
+"""Trigger post confirmation de Cognito: agrega al usuario registrado al grupo CLIENTE."""
 import os
 
 import boto3
@@ -9,7 +8,7 @@ GROUP = os.environ.get("DEFAULT_GROUP", "CLIENTE")
 
 
 def handler(event, context):
-    # Only for sign-up confirmations, not for "forgot password" confirmations.
+    # Solo en registro, no en recuperación de clave.
     if event.get("triggerSource") == "PostConfirmation_ConfirmSignUp":
         cognito.admin_add_user_to_group(
             UserPoolId=event["userPoolId"],

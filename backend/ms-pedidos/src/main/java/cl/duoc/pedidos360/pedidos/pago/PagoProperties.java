@@ -5,17 +5,17 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * @param frontendOrigins frontends allowed to start a payment; the first one is the default return target
- * @param webpay          Transbank Webpay Plus REST settings
+ * @param frontendOrigins frontends que pueden iniciar un pago; el primero es el retorno por defecto
+ * @param webpay          configuración REST de Webpay Plus
  */
 @ConfigurationProperties("app.pagos")
 public record PagoProperties(List<String> frontendOrigins, Webpay webpay) {
 
     /**
-     * @param baseUrl      Transbank environment (integration: https://webpay3gint.transbank.cl)
+     * @param baseUrl      ambiente de Transbank
      * @param commerceCode Tbk-Api-Key-Id
      * @param apiKey       Tbk-Api-Key-Secret
-     * @param returnUrl    public URL Webpay sends the customer back to (API Gateway route to this service)
+     * @param returnUrl    URL pública de retorno desde Webpay
      */
     public record Webpay(String baseUrl, String commerceCode, String apiKey, String returnUrl) {
     }

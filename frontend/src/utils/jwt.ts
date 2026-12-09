@@ -1,5 +1,5 @@
-/** Change one character in the middle of the signature: same claims, invalid signature.
- * (Not the last one: its low bits are base64url padding and may decode to the same bytes.) */
+/** Cambia un char al medio de la firma: mismos claims, firma inválida.
+ * (No el último: sus bits bajos son padding base64url y pueden decodificar igual.) */
 export function alterarFirma(token: string): string {
   const [header, payload, firma = ''] = token.split('.')
   const i = Math.floor(firma.length / 2)

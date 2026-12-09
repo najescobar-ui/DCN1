@@ -12,9 +12,8 @@ const TEXTO: Record<HitoSeguimiento['tipo'], (h: HitoSeguimiento) => string> = {
 }
 
 /**
- * Línea de tiempo del pedido armada por el consumer group seguimiento-pedidos a partir del tópico
- * pedidos.actividad. Se consulta cada pocos segundos: cuando el admin cambia el estado, el evento viaja por Kafka
- * y aparece aquí sin recargar. Cada hito muestra la partición y el offset por donde llegó.
+ * Línea de tiempo del pedido según el consumer group seguimiento-pedidos (tópico pedidos.actividad).
+ * Se consulta cada pocos segundos; cada hito muestra partición y offset.
  */
 export function SeguimientoEnVivo({ pedidoId }: { pedidoId: number }) {
   const [seguimiento, setSeguimiento] = useState<SeguimientoPedido | null>(null)
@@ -23,7 +22,7 @@ export function SeguimientoEnVivo({ pedidoId }: { pedidoId: number }) {
     let vigente = true
     const cargar = () => {
       if (document.hidden) return
-      // 404 mientras el evento aún no llega: se reintenta en la próxima vuelta sin avisar al usuario.
+      // 404 mientras no llega el evento: se reintenta en silencio.
       api.analitica.seguimientoDe(pedidoId).then(
         (s) => vigente && setSeguimiento(s),
         () => undefined,

@@ -33,7 +33,7 @@ api() {  # método ruta [body] -> imprime "código cuerpo"
   echo "$(tail -n1 <<<"$salida") $(sed '$d' <<<"$salida" | head -c 160)"
 }
 
-contar() {  # cola -> mensajes según la API de management (los contadores tardan ~5 s en actualizarse)
+contar() {  # cola -> mensajes según management (tarda ~5 s en actualizar)
   curl -s "$API_URL/api/mensajeria/queues/$1" -H "Authorization: Bearer $TOKEN" \
     | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("mensajes", d))'
 }
@@ -42,7 +42,7 @@ case "$MODO" in
 perftest)
   SEGUNDOS=${2:-60}; TASA=${3:-500}
   log "PerfTest: 2 productores x $TASA msg/s, 2 consumidores, $SEGUNDOS s, cola quorum carga.perftest"
-  # -f persistent + -c confirms: el mismo trato que reciben los eventos reales (persistentes y confirmados).
+  # Persistentes y con confirms, igual que los eventos reales.
   "${SSH[@]}" "docker run --rm --network pedidos360-mq_default $PERFTEST_IMAGEN \
     --uris amqp://$MQ_USER:$MQ_PASSWORD@rabbit1:5672,amqp://$MQ_USER:$MQ_PASSWORD@rabbit2:5672 \
     --exchange carga.perftest --queue carga.perftest --quorum-queue --routing-key carga.perftest \
@@ -50,7 +50,7 @@ perftest)
     --time $SEGUNDOS --interval 5 --id carga"
   log "Limpieza de la cola de prueba"
   "${SSH[@]}" 'docker exec pedidos360-mq-rabbit1-1 rabbitmqctl -q delete_queue carga.perftest' || true
-  # PerfTest declara su propio exchange; se borra con la API de management (rabbitmqctl no elimina exchanges).
+  # Borra el exchange de PerfTest vía management (rabbitmqctl no puede).
   "${SSH[@]}" "curl -s -o /dev/null -u $MQ_USER:$MQ_PASSWORD -X DELETE http://localhost:15672/api/exchanges/%2F/carga.perftest" || true
   ;;
 api)
@@ -64,7 +64,7 @@ api)
   log "Publicando $N mensajes ($PARALELO en paralelo) a través de API Gateway"
   export API_URL TOKEN
   INICIO=$(python3 -c 'import time;print(time.time())')
-  # xargs -n1 (no -I: en macOS -I limita el largo del comando) pasa cada número como $1 al worker.
+  # xargs -n1 (en macOS -I limita el largo) pasa cada número como $1.
   seq 1 "$N" | xargs -n1 -P "$PARALELO" sh -c 'curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API_URL/api/mensajeria/messages" \
     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
     -d "{\"exchange\":\"carga.directo\",\"routingKey\":\"carga.api\",\"cuerpo\":\"{\\\"n\\\":$1}\"}"' _ \

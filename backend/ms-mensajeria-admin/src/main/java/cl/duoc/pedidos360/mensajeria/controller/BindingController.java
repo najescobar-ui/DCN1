@@ -17,13 +17,8 @@ import cl.duoc.pedidos360.mensajeria.service.RabbitAdminService;
 import jakarta.validation.Valid;
 
 /**
- * Bindings. Un binding se identifica por exchange + cola + routing key, así que la eliminación recibe
- * esos tres datos en el cuerpo (la routing key puede tener caracteres como # que no van bien en una URL).
- * <pre>
- * GET    /api/mensajeria/bindings  lista
- * POST   /api/mensajeria/bindings  crea (201)
- * DELETE /api/mensajeria/bindings  elimina (204)
- * </pre>
+ * Bindings: GET lista, POST crea (201), DELETE elimina (204).
+ * DELETE recibe exchange, cola y routing key en el cuerpo (la key puede traer #).
  */
 @RestController
 @RequestMapping("/api/mensajeria/bindings")

@@ -54,10 +54,10 @@ public class PedidoService {
         return PedidoResponse.from(buscarAutorizado(id, usuario));
     }
 
-    /** Prices come from ms-productos, never from the client request. */
+    /** Los precios vienen de ms-productos, nunca del cliente. */
     @Transactional
     public PedidoResponse crear(CrearPedidoRequest request, Usuario usuario) {
-        // Un cliente tiene como máximo un pedido en curso: el siguiente se puede hacer cuando se entregue o se cancele.
+        // Máximo un pedido en curso por cliente.
         repository.findFirstByClienteIdAndEstadoInOrderByCreadoEnDesc(usuario.id(), EN_CURSO).ifPresent(enCurso -> {
             throw new OperacionNoPermitidaException("Ya tienes un pedido en curso (#P360-%05d). Podrás hacer otro cuando se entregue o lo canceles."
                     .formatted(enCurso.getId()));
@@ -79,7 +79,7 @@ public class PedidoService {
     @Transactional
     public PedidoResponse cambiarEstado(Long id, EstadoPedido estado) {
         Pedido pedido = buscar(id);
-        // Repetir el estado actual no cambia nada; saltarse pasos o retroceder no se permite.
+        // Repetir el estado no hace nada; saltar pasos o retroceder no se permite.
         if (pedido.getEstado() != estado && !pedido.getEstado().puedePasarA(estado)) {
             throw new OperacionNoPermitidaException(
                     "Un pedido " + pedido.getEstado() + " no puede pasar a " + estado);
@@ -87,7 +87,7 @@ public class PedidoService {
         boolean cambio = pedido.getEstado() != estado;
         EstadoPago pagoAnterior = pedido.getEstadoPago();
         pedido.cambiarEstado(estado);
-        // En efectivo, el repartidor cobra al entregar: el pago queda confirmado junto con la entrega.
+        // En efectivo, el pago se confirma al entregar.
         if (estado == EstadoPedido.ENTREGADO && pedido.getMetodoPago() == MetodoPago.EFECTIVO) {
             pedido.cambiarEstadoPago(EstadoPago.PAGADO);
         }
@@ -113,7 +113,7 @@ public class PedidoService {
         if (pedido.getEstado() != EstadoPedido.PENDIENTE) {
             throw new OperacionNoPermitidaException("Solo se pueden cancelar pedidos PENDIENTE");
         }
-        // Un pedido cobrado requiere devolver el dinero, así que solo la tienda puede anularlo.
+        // Un pedido pagado requiere reembolso: solo la tienda lo anula.
         if (pedido.getEstadoPago() == EstadoPago.PAGADO) {
             throw new OperacionNoPermitidaException("El pedido ya fue pagado; para anularlo contacta a la tienda");
         }
@@ -122,7 +122,7 @@ public class PedidoService {
         return PedidoResponse.from(pedido);
     }
 
-    /** The order if the caller owns it or is ADMIN; 403 otherwise. */
+    /** El pedido si es del usuario o es ADMIN; si no, 403. */
     public Pedido buscarAutorizado(Long id, Usuario usuario) {
         Pedido pedido = buscar(id);
         if (!usuario.esAdmin() && !pedido.perteneceA(usuario.id())) {
@@ -131,10 +131,7 @@ public class PedidoService {
         return pedido;
     }
 
-    /**
-     * Anuncia un hecho de negocio. El servicio no sabe de RabbitMQ ni de Kafka: emite eventos de Spring y la capa
-     * de mensajería los publica cuando la transacción hace commit (EventoPedido a RabbitMQ, ActividadPedido a Kafka).
-     */
+    /** Emite un evento de Spring; la mensajería lo publica tras el commit (RabbitMQ y Kafka). */
     public void publicar(TipoEvento tipo, Pedido pedido) {
         eventos.publishEvent(EventoPedido.de(tipo, pedido));
         eventos.publishEvent(ActividadPedido.de(tipo, pedido));

@@ -12,7 +12,7 @@ app:
       client-ids: ${COGNITO_CLIENT_ID:CHANGEME}
       default-role: CLIENTE
 
-  # URLs internas de los microservicios (productos y pedidos en la misma EC2; mensajería en la EC2 de RabbitMQ).
+  # URLs internas de los microservicios.
   productos-url: ${PRODUCTOS_URL:http://localhost:8081}
   pedidos-url: ${PEDIDOS_URL:http://localhost:8082}
   notificaciones-url: ${NOTIFICACIONES_URL:http://localhost:8084}
@@ -21,8 +21,7 @@ app:
   analitica-url: ${ANALITICA_URL:http://localhost:8085}
   streaming-url: ${STREAMING_URL:http://localhost:8086}
 
-  # API Gateway entrega todas las rutas al BFF; el BFF valida el JWT, aplica la autorización por rol
-  # (SecurityConfig) y reenvía cada petición al microservicio que corresponde según el prefijo de la ruta.
+  # El BFF valida el JWT, aplica la autorización por rol y reenvía según el prefijo de la ruta.
   enrutamiento:
     timeout: 15s
     rutas:

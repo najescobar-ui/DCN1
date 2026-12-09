@@ -22,17 +22,8 @@ import org.springframework.util.backoff.FixedBackOff;
 import cl.duoc.pedidos360.analitica.evento.EventoInvalidoException;
 
 /**
- * Manejo de errores de los consumidores, común a todos los grupos (Spring Boot lo conecta al contenedor):
- *
- * <ul>
- * <li>Error transitorio: reintenta en el mismo consumidor (streaming.reintentos: 3 intentos, 1 s entre cada uno).
- * Mientras tanto la partición espera, así no se pierde el orden.</li>
- * <li>Evento inválido o ilegible (EventoInvalidoException, DeserializationException): no se reintenta, reintentarlo
- * daría el mismo error.</li>
- * <li>En ambos casos, al final el evento se publica en pedidos.actividad.DLT (misma partición), con headers que
- * dicen el tópico, la partición, el offset, el grupo y la excepción de origen. Luego se confirma el offset y el
- * consumidor sigue: un evento malo nunca bloquea la partición.</li>
- * </ul>
+ * Manejo de errores común: reintenta los transitorios y manda a la DLT los inválidos o agotados.
+ * Luego confirma el offset, así un evento malo no bloquea la partición.
  */
 @Configuration
 public class KafkaErroresConfig {
@@ -50,10 +41,7 @@ public class KafkaErroresConfig {
         return handler;
     }
 
-    /**
-     * Publica en la DLT. Un evento ilegible llega como bytes (no se pudo convertir a la clase), así que se reenvía
-     * con un serializador de bytes; el resto, con el de JSON.
-     */
+    /** Publica en la DLT; los eventos ilegibles se reenvían como bytes y el resto como JSON. */
     private static DeadLetterPublishingRecoverer recuperador(ProducerFactory<Object, Object> producerFactory,
             StreamingProperties props) {
         KafkaTemplate<String, byte[]> bytes = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(

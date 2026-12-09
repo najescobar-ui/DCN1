@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Amplify Hosting app (HTTPS URL for the SPA) and the Cognito tenant:
-# user pool, groups, resource server + scopes, app client (Auth Code + PKCE), domain, test users.
+# App de Amplify y tenant Cognito: user pool, grupos, scopes,
+# app client (Auth Code + PKCE), dominio y usuarios de prueba.
 source "$(dirname "$0")/lib.sh"
 
 log "Amplify app (frontend hosting over HTTPS; CloudFront is not available in the lab)"
@@ -44,17 +44,17 @@ RS_SCOPES=(ScopeName=productos.read,ScopeDescription="Leer catalogo"
            ScopeName=pedidos.write,ScopeDescription="Crear y modificar pedidos"
            ScopeName=mensajeria.admin,ScopeDescription="Administrar RabbitMQ"
            ScopeName=streaming.admin,ScopeDescription="Administrar Kafka")
-# Si ya existe se actualiza con la lista completa (update-resource-server reemplaza los scopes).
+# Si existe, se actualiza con todos los scopes (update los reemplaza).
 aws cognito-idp create-resource-server --user-pool-id "$USER_POOL_ID" --identifier pedidos360 --name "Pedidos360 API" \
   --scopes "${RS_SCOPES[@]}" >/dev/null 2>&1 || \
 aws cognito-idp update-resource-server --user-pool-id "$USER_POOL_ID" --identifier pedidos360 --name "Pedidos360 API" \
   --scopes "${RS_SCOPES[@]}" >/dev/null
 
-# ACCESS_TOKEN_MINUTES (5-1440, default 60) shortens tokens to test the silent renewal.
+# ACCESS_TOKEN_MINUTES (5-1440, por defecto 60) acorta el token para probar la renovación.
 log "App client (public SPA, Authorization Code + PKCE)"
 SCOPES="openid email profile pedidos360/productos.read pedidos360/productos.write pedidos360/pedidos.read pedidos360/pedidos.write pedidos360/mensajeria.admin pedidos360/streaming.admin"
 PREVIEW_URL="https://preview.$AMPLIFY_APP_ID.amplifyapp.com"
-# Full client settings: update-user-pool-client resets any field that is not passed.
+# Se envía la config completa: update-user-pool-client resetea lo que no se pase.
 CLIENT_SETTINGS=(
   --allowed-o-auth-flows code
   --allowed-o-auth-flows-user-pool-client
@@ -88,7 +88,7 @@ fi
 echo "COGNITO_DOMAIN=$COGNITO_DOMAIN"
 
 log "Test users"
-create_user() {  # user email phone password group
+create_user() {  # usuario email fono clave grupo
   aws cognito-idp admin-create-user --user-pool-id "$USER_POOL_ID" --username "$1" \
     --user-attributes Name=email,Value="$2" Name=email_verified,Value=true Name=phone_number,Value="$3" \
     --message-action SUPPRESS >/dev/null 2>&1 || true
@@ -99,6 +99,6 @@ create_user() {  # user email phone password group
 }
 [ -z "${ADMIN_PASSWORD:-}" ] && save ADMIN_PASSWORD "Admin$(openssl rand -hex 3)!"
 [ -z "${CLIENTE_PASSWORD:-}" ] && save CLIENTE_PASSWORD "Cliente$(openssl rand -hex 3)!"
-# Fictitious phone numbers for the demo users.
+# Teléfonos ficticios para los usuarios demo.
 create_user admin admin@pedidos360.test +56900000001 "$ADMIN_PASSWORD" ADMIN
 create_user cliente1 cliente1@pedidos360.test +56900000002 "$CLIENTE_PASSWORD" CLIENTE

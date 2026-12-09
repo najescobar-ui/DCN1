@@ -24,15 +24,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Tópicos.
- * <pre>
- * GET    /api/streaming/topics                       lista con particiones, réplicas, ISR, retención y mensajes
- * GET    /api/streaming/topics/{nombre}              detalle: líder, réplicas, ISR y offsets por partición; configuración
- * POST   /api/streaming/topics                       crea (201)
- * PATCH  /api/streaming/topics/{nombre}              cambia retención, cleanup policy o min.insync.replicas
- * POST   /api/streaming/topics/{nombre}/partitions   aumenta las particiones
- * DELETE /api/streaming/topics/{nombre}              elimina (204); los del sistema responden 409
- * </pre>
+ * Tópicos: lista, detalle, creación, cambios de configuración, más particiones y eliminación.
+ * Los tópicos del sistema no se eliminan (409).
  */
 @RestController
 @RequestMapping("/api/streaming/topics")

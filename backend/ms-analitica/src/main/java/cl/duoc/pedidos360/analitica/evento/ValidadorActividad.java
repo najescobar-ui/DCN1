@@ -9,7 +9,7 @@ public final class ValidadorActividad {
     private ValidadorActividad() {
     }
 
-    /** @throws EventoInvalidoException con la lista de campos que faltan o son incoherentes */
+    /** @throws EventoInvalidoException si faltan campos o son incoherentes */
     public static ActividadPedido validar(ActividadPedido e) {
         if (e == null) {
             throw new EventoInvalidoException("evento vacío");

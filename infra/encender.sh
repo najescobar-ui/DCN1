@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Enciende la EC2 y RDS si el lab las dejó apagadas y espera a que los tres servicios respondan.
+# Enciende EC2 y RDS si están apagadas y espera a que los servicios respondan.
 source "$(dirname "$0")/lib.sh"
 
 log "Credenciales"
@@ -43,7 +43,7 @@ if [ -n "${KAFKA_INSTANCE_ID:-}" ]; then
 fi
 
 log "Servicios (systemd y docker los arrancan solos al encender las EC2)"
-# Solo el BFF (8080) está expuesto: el estado de cada microservicio se consulta dentro de su EC2 por SSH.
+# Solo el BFF está expuesto; el resto se consulta por SSH.
 ssh_en() { ssh -i "$KEY_FILE" -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=5 "ec2-user@$1" "$2"; }
 salud() {  # host puertos...
   local host=$1; shift
@@ -63,7 +63,7 @@ if [ -n "${MQ_IP:-}" ]; then
   salud "$MQ_IP" 8083 8084 || echo "sin SSH a la EC2 de mensajería: infra/10-rabbitmq-ec2.sh"
 fi
 if [ -n "${KAFKA_IP:-}" ]; then
-  # Los brokers esperan a los tres Zookeeper y los microservicios a los tres brokers: tarda un par de minutos.
+  # Kafka arranca en cadena; tarda un par de minutos.
   esperar "$KAFKA_IP" 2 8085 8086
   salud "$KAFKA_IP" 8085 8086 || echo "sin SSH a la EC2 de streaming: infra/12-kafka-ec2.sh"
   ssh_en "$KAFKA_IP" "docker exec pedidos360-kafka-zookeeper1-1 zookeeper-shell localhost:2181 ls /brokers/ids 2>/dev/null | tail -1 | sed 's/^/brokers: /'" || true

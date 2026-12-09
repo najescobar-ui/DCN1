@@ -12,10 +12,7 @@ import cl.duoc.pedidos360.analitica.evento.ActividadPedido;
 import cl.duoc.pedidos360.analitica.evento.ValidadorActividad;
 import cl.duoc.pedidos360.analitica.proyeccion.SeguimientoPedidos;
 
-/**
- * Grupo seguimiento-pedidos sobre pedidos.actividad. Lee los mismos eventos que analitica-ventas, pero con su
- * propio offset: si uno se atrasa o se detiene, el otro no se entera.
- */
+/** Grupo seguimiento-pedidos: lee pedidos.actividad con su propio offset, aparte de analitica-ventas. */
 @Component
 public class SeguimientoPedidosListener {
 

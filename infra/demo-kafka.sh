@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# Demo y evidencia de las pruebas de streaming contra el clúster real (guía EP3, sección 6):
-#   1 plataforma · 2 tópicos · 3 misma key → misma partición · 4 dos grupos con offsets independientes
-#   5 consumidor detenido: el lag sube y se pone al día · 6 rebalance · 7 caída de un broker · 8 retención
-#   9 RabbitMQ sigue igual
-# Uso: infra/demo-kafka.sh [paso...]   (sin argumentos corre todos; PAUSA=1 espera Enter entre pasos)
+# Demo de streaming contra el clúster real (EP3): plataforma, tópicos, keys, grupos,
+# lag, rebalance, caída de broker, retención y RabbitMQ.
+# Uso: infra/demo-kafka.sh [paso...]   (sin args corre todos; PAUSA=1 pausa entre pasos)
 source "$(dirname "$0")/lib.sh" >/dev/null
 set +e
 DIR="$(dirname "$0")"
@@ -98,7 +96,7 @@ for paso in $PASOS; do
     titulo "8 · Retención de cada tópico"
     for t in pedidos.actividad ventas.metricas pedidos.actividad.DLT; do
       echo "$t:"
-      # Solo las configuraciones propias del tópico (la primera palabra de cada línea), no los valores por defecto.
+      # Solo configs propias del tópico, no las por defecto.
       remoto "$K kafka-configs $BS --describe --entity-type topics --entity-name $t" | awk '/^  /{print "  " $1}'
     done
     ;;

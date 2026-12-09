@@ -5,12 +5,12 @@ import { isSigningOut, signinArgs } from './oidc'
 import { useSession } from './useSession'
 
 interface Props {
-  /** Roles allowed to enter; any authenticated user when omitted. */
+  /** Roles permitidos; si se omite, basta con estar autenticado. */
   roles?: string[]
   children: ReactNode
 }
 
-/** Route guard: starts the login when there is no session and checks roles from the token. */
+/** Guarda de ruta: inicia el login si no hay sesión y valida roles del token. */
 export function ProtectedRoute({ roles, children }: Props) {
   const auth = useAuth()
   const session = useSession()

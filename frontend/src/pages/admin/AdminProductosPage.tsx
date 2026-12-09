@@ -116,7 +116,7 @@ export function AdminProductosPage() {
       limpiar()
       cargar()
     } catch {
-      // The interceptor already showed the error.
+      // El interceptor ya mostró el error.
     }
   }
 
@@ -128,7 +128,7 @@ export function AdminProductosPage() {
       if (editandoId === p.id) limpiar()
       cargar()
     } catch {
-      // The interceptor already showed the error.
+      // El interceptor ya mostró el error.
     }
   }
 

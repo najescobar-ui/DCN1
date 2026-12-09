@@ -15,7 +15,7 @@ export type ProductoRequest = Omit<Producto, 'id' | 'creadoEn'>
 export const ESTADOS = ['PENDIENTE', 'CONFIRMADO', 'DESPACHADO', 'ENTREGADO', 'CANCELADO'] as const
 export type EstadoPedido = (typeof ESTADOS)[number]
 
-/** Customer-facing names for the backend order states. */
+/** Nombres para el cliente de los estados del pedido. */
 export const ESTADO_LABEL: Record<EstadoPedido, string> = {
   PENDIENTE: 'Recibido',
   CONFIRMADO: 'En preparación',
@@ -24,7 +24,7 @@ export const ESTADO_LABEL: Record<EstadoPedido, string> = {
   CANCELADO: 'Cancelado',
 }
 
-/** Estados a los que puede pasar un pedido (misma regla que EstadoPedido.siguientes() en ms-pedidos). */
+/** Estados siguientes válidos (misma regla que EstadoPedido.siguientes() en ms-pedidos). */
 export const SIGUIENTES: Record<EstadoPedido, EstadoPedido[]> = {
   PENDIENTE: ['CONFIRMADO', 'CANCELADO'],
   CONFIRMADO: ['DESPACHADO', 'CANCELADO'],
@@ -196,7 +196,7 @@ export interface RegistroAuditoria {
   recibidoEn: string
 }
 
-/** Mensaje no entregado que registró el listener de una DLQ (ms-notificaciones). */
+/** Mensaje caído registrado por el listener de una DLQ (ms-notificaciones). */
 export interface MensajeFallido {
   id: number
   dlq: string

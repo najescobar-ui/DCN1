@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Post confirmation Lambda that adds self-registered users to the CLIENTE group.
-# Uses the lab's LabRole (the Learner Lab does not allow creating IAM roles).
+# Lambda post confirmation que agrega los usuarios registrados al grupo CLIENTE.
+# Usa LabRole porque el Learner Lab no permite crear roles IAM.
 source "$(dirname "$0")/lib.sh"
 FUNCTION=$PROJECT-post-confirmation
 
@@ -23,8 +23,7 @@ LAMBDA_ARN=$(aws lambda get-function --function-name "$FUNCTION" --query Configu
 save POST_CONFIRMATION_LAMBDA "$LAMBDA_ARN"
 
 log "Attach trigger to the user pool"
-# update-user-pool resets every setting it is not given, so the current configuration is sent back
-# with only LambdaConfig changed.
+# update-user-pool resetea lo que no se envía: se reenvía la config actual con LambdaConfig nuevo.
 python3 - "$USER_POOL_ID" "$LAMBDA_ARN" <<'PY'
 import json, subprocess, sys
 pool_id, lambda_arn = sys.argv[1], sys.argv[2]
@@ -36,7 +35,7 @@ keys = ["Policies", "DeletionProtection", "AutoVerifiedAttributes", "Verificatio
 body = {k: pool[k] for k in keys if k in pool}
 body["UserPoolId"] = pool_id
 body["LambdaConfig"] = {**pool.get("LambdaConfig", {}), "PostConfirmation": lambda_arn}
-# Fields describe returns but update does not accept inside nested objects.
+# Campos que describe devuelve pero update no acepta.
 body.get("AdminCreateUserConfig", {}).pop("UnusedAccountValidityDays", None)
 if body.get("MfaConfiguration") == "OFF":
     body.pop("MfaConfiguration")

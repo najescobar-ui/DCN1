@@ -8,6 +8,6 @@ describe('alterarFirma', () => {
     expect(h).toBe('aaa')
     expect(p).toBe('bbb')
     expect(s).not.toBe(token.split('.')[2])
-    expect(s.at(-1)).toBe('A') // the padded last char is left untouched
+    expect(s.at(-1)).toBe('A') // el último char (con padding) no cambia
   })
 })

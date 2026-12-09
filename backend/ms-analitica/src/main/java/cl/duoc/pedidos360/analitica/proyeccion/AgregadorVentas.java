@@ -20,11 +20,8 @@ import cl.duoc.pedidos360.analitica.evento.MetricaVentas;
 import cl.duoc.pedidos360.analitica.evento.MetricaVentas.ProductoVendido;
 
 /**
- * Caso de uso 1 · analítica de ventas en vivo. Acumula los eventos de actividad en ventanas de tiempo (según
- * cuándo ocurrió el hecho, no cuándo llegó) y entrega la métrica actualizada de la ventana afectada.
- *
- * Es la lógica de dominio del grupo analitica-ventas: no sabe nada de Kafka. Los consumidores de esta instancia
- * (uno por partición) la comparten, por eso los métodos son synchronized.
+ * Caso de uso 1: suma los eventos en ventanas según la hora del hecho y devuelve la métrica actualizada.
+ * Es synchronized porque la comparten los consumidores del grupo.
  */
 @Service
 public class AgregadorVentas {
@@ -40,11 +37,7 @@ public class AgregadorVentas {
         this.ventanaMs = props.ventana().toMillis();
     }
 
-    /**
-     * Suma el evento a su ventana.
-     *
-     * @return la métrica recalculada de esa ventana, o vacío si el evento ya se había contado
-     */
+    /** Suma el evento a su ventana; devuelve vacío si ya se había contado. */
     public synchronized Optional<MetricaVentas> registrar(ActividadPedido e) {
         if (!vistos.registrar(e.eventoId())) {
             return Optional.empty();

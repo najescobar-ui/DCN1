@@ -1,4 +1,4 @@
-/** Webpay Plus expects the browser to POST token_ws to the transaction URL. */
+/** Webpay Plus espera que el navegador haga POST de token_ws a la URL de la transacción. */
 export function irAWebpay(url: string, token: string): void {
   const form = document.createElement('form')
   form.method = 'POST'

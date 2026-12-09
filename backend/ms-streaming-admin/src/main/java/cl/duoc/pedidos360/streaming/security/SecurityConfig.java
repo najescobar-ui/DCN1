@@ -12,10 +12,7 @@ import org.springframework.security.authorization.AuthorityAuthorizationManager;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
-/**
- * Administrar Kafka exige las dos cosas: el scope pedidos360/streaming.admin en el token (la app puede pedirlo)
- * y el grupo ADMIN en Cognito (el usuario puede ejercerlo).
- */
+/** Exige el scope pedidos360/streaming.admin y el grupo ADMIN de Cognito. */
 @Configuration
 public class SecurityConfig {
 

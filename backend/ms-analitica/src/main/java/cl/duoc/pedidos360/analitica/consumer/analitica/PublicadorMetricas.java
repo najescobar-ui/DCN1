@@ -9,9 +9,8 @@ import cl.duoc.pedidos360.analitica.config.StreamingProperties;
 import cl.duoc.pedidos360.analitica.evento.MetricaVentas;
 
 /**
- * Productor del evento derivado: publica la métrica de una ventana en ventas.metricas con key = id de la ventana.
- * El envío es asíncrono; si falla queda en el log, y la próxima actualización de esa ventana vuelve a publicar la
- * métrica completa (cada mensaje trae el total de la ventana, no un incremento).
+ * Publica la métrica de cada ventana en ventas.metricas (key = id de la ventana).
+ * Cada mensaje trae el total de la ventana, así un envío fallido se repone con el siguiente.
  */
 @Component
 public class PublicadorMetricas {

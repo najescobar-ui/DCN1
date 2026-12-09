@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# EC2 de mensajería: Amazon Linux 2023 + Docker + docker compose. Ahí corre deploy/mensajeria/docker-compose.yml
-# (dos nodos RabbitMQ en clúster, ms-notificaciones y ms-mensajeria-admin). IP elástica para que las
-# integraciones de API Gateway sobrevivan a los apagados del lab.
+# EC2 de mensajería con Docker: 2 nodos RabbitMQ, ms-notificaciones y ms-mensajeria-admin.
+# Usa IP elástica para sobrevivir a los apagados del lab.
 source "$(dirname "$0")/lib.sh"
 
 log "Security group de mensajería"
@@ -23,13 +22,13 @@ regla() {  # descripción + argumentos de authorize-security-group-ingress
 MI_IP=$(curl -s https://checkip.amazonaws.com)
 regla "SSH desde $MI_IP"                       --protocol tcp --port 22 --cidr "$MI_IP/32"
 regla "Consola RabbitMQ (15672-15673) desde $MI_IP" --protocol tcp --port 15672-15673 --cidr "$MI_IP/32"
-# AMQP solo desde la EC2 de los microservicios (productor ms-pedidos); nunca abierto a internet.
+# AMQP solo desde la EC2 backend (ms-pedidos), nunca desde internet.
 regla "AMQP (5672-5673) desde la EC2 backend"  --protocol tcp --port 5672-5673 --source-group "$EC2_SG_ID"
-# ms-notificaciones y ms-mensajeria-admin solo los llama el BFF (EC2 backend) por IP privada; no se exponen.
+# Los microservicios de mensajería solo los llama el BFF por IP privada.
 regla "APIs 8083-8084 desde la EC2 backend (BFF)" --protocol tcp --port 8083-8084 --source-group "$EC2_SG_ID"
 aws ec2 revoke-security-group-ingress --group-id "$MQ_SG_ID" --protocol tcp --port 8083-8084 --cidr 0.0.0.0/0 \
   >/dev/null 2>&1 && echo "  - APIs 8083-8084 abiertas a internet (ya no se usan)" || true
-# ms-notificaciones guarda notificaciones, comprobantes y auditoría en la misma RDS.
+# ms-notificaciones usa la misma RDS.
 if aws ec2 authorize-security-group-ingress --group-id "$RDS_SG_ID" --protocol tcp --port 5432 \
   --source-group "$MQ_SG_ID" >/dev/null 2>&1; then echo "  + RDS 5432 desde mensajería"; else echo "  = RDS 5432 desde mensajería"; fi
 

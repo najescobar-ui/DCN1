@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Security groups (EC2, RDS) and the PostgreSQL RDS instance.
+# Security groups (EC2, RDS) e instancia RDS PostgreSQL.
 source "$(dirname "$0")/lib.sh"
 
 VPC_ID=${VPC_ID:-$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)}
@@ -13,8 +13,7 @@ if [ -z "${EC2_SG_ID:-}" ]; then
   MY_IP=$(curl -s https://checkip.amazonaws.com)
   aws ec2 authorize-security-group-ingress --group-id "$EC2_SG_ID" --protocol tcp --port 22 --cidr "$MY_IP/32" >/dev/null
 fi
-# API Gateway entrega todo al BFF (8080). HTTP API no tiene IPs de origen fijas, por eso el BFF valida el JWT.
-# ms-productos (8081) y ms-pedidos (8082) solo los llama el BFF dentro de la misma máquina: no se exponen.
+# Solo se expone el BFF (8080), que valida el JWT; los ms 8081/8082 quedan internos.
 aws ec2 authorize-security-group-ingress --group-id "$EC2_SG_ID" --protocol tcp --port 8080 --cidr 0.0.0.0/0 >/dev/null 2>&1 || true
 aws ec2 revoke-security-group-ingress --group-id "$EC2_SG_ID" --protocol tcp --port 8080-8082 --cidr 0.0.0.0/0 >/dev/null 2>&1 || true
 echo "EC2_SG_ID=$EC2_SG_ID"

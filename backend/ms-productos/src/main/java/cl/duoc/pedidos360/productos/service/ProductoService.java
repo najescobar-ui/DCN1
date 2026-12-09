@@ -44,7 +44,7 @@ public class ProductoService {
         return ProductoResponse.from(producto);
     }
 
-    /** Soft delete: existing orders keep referencing the product. */
+    /** Borrado lógico: los pedidos existentes siguen apuntando al producto. */
     @Transactional
     public void eliminar(Long id) {
         buscar(id).desactivar();

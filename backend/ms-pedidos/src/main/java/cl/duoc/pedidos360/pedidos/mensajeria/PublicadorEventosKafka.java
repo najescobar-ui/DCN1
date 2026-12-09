@@ -13,12 +13,8 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import cl.duoc.pedidos360.pedidos.evento.ActividadPedido;
 
 /**
- * Productor Kafka: publica cada hecho de negocio en pedidos.actividad con key = pedidoId (orden por pedido),
- * serializado como JSON y con acks=all (lo confirman al menos 2 de las 3 réplicas, por min.insync.replicas).
- *
- * Igual que con RabbitMQ, se ejecuta después del commit y nunca frena al cliente: el envío es asíncrono, y si
- * Kafka no está disponible el error queda en el log y el pedido sigue su curso. RabbitMQ no se toca: los dos
- * publicadores escuchan eventos de Spring distintos.
+ * Publica cada evento en Kafka con key = pedidoId, en JSON y acks=all.
+ * Corre tras el commit y es asíncrono: si Kafka cae, solo queda en el log.
  */
 @Component
 @EnableConfigurationProperties(StreamingProperties.class)
@@ -49,7 +45,7 @@ public class PublicadorEventosKafka {
                 }
             });
         } catch (KafkaException ex) {
-            // Sin metadata del clúster (brokers caídos) el envío falla antes de encolarse, tras max.block.ms.
+            // Con los brokers caídos falla antes de encolarse, tras max.block.ms.
             log.error("Kafka no disponible para {} del pedido {}: {}", evento.tipo(), evento.pedidoId(), ex.getMessage());
         }
     }

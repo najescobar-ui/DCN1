@@ -10,12 +10,9 @@ import jakarta.validation.constraints.Pattern;
 /**
  * Datos para crear un tópico.
  *
- * @param particiones    cuántas particiones (paralelismo máximo de un grupo)
- * @param replicacion    copias de cada partición (como máximo, la cantidad de brokers: 3)
- * @param minInsync      réplicas que deben confirmar una escritura con acks=all (opcional, por defecto 2)
- * @param retencionMs    retention.ms (opcional)
- * @param retencionBytes retention.bytes por partición (opcional)
- * @param cleanupPolicy  DELETE, COMPACT o COMPACT_DELETE (opcional, por defecto DELETE)
+ * @param replicacion   copias por partición (máximo 3, una por broker)
+ * @param minInsync     réplicas que confirman con acks=all (por defecto 2)
+ * @param cleanupPolicy DELETE, COMPACT o COMPACT_DELETE (por defecto DELETE)
  */
 public record CrearTopicoRequest(
         @NotBlank(message = "es obligatorio") @Pattern(regexp = Nombres.PATRON_TOPICO, message = Nombres.MENSAJE_TOPICO) String nombre,

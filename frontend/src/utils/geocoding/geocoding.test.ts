@@ -44,7 +44,7 @@ describe('geocoding', () => {
     expect(sinNumero('San Jorge 60, Ñuñoa')).toBe('San Jorge, Ñuñoa')
   })
 
-  // Real case: OSM has "San Jorge 60" only in La Florida; in Ñuñoa it has the street without numbers.
+  // Caso real: OSM tiene "San Jorge 60" solo en La Florida; en Ñuñoa, la calle sin números.
   it('prefers the street in the typed comuna over an exact number elsewhere', () => {
     const laFlorida: Lugar = { etiqueta: 'San Jorge 60, La Florida', lat: -33.559, lon: -70.583, numero: '60', comuna: 'La Florida', calle: 'San Jorge', tipo: 'house' }
     const monckeberg: Lugar = { etiqueta: 'Avenida Alcalde Jorge Monckeberg 60, Ñuñoa', lat: -33.455, lon: -70.582, numero: '60', comuna: 'Ñuñoa', calle: 'Avenida Alcalde Jorge Monckeberg', tipo: 'house' }

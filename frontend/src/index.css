@@ -110,7 +110,7 @@ h3 {
   color: #ff8a80;
 }
 
-/* Saw-tooth edge used on banners */
+/* Borde dentado de los banners */
 .saw {
   position: absolute;
   left: 0;
@@ -143,7 +143,7 @@ h3 {
   font-size: clamp(24px, 3vw, 30px);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Botones ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -232,7 +232,7 @@ h3 {
   text-decoration: none;
 }
 
-/* ---------- Surfaces ---------- */
+/* ---------- Superficies ---------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -319,7 +319,7 @@ h3 {
   color: var(--muted);
 }
 
-/* ---------- Forms ---------- */
+/* ---------- Formularios ---------- */
 .field {
   display: flex;
   flex-direction: column;
@@ -384,7 +384,7 @@ h3 {
   font-weight: 700;
 }
 
-/* ---------- Tables ---------- */
+/* ---------- Tablas ---------- */
 .table-wrap {
   overflow-x: auto;
   background: var(--surface);
@@ -583,7 +583,7 @@ h3 {
   }
 }
 
-/* ---------- Brand ---------- */
+/* ---------- Marca ---------- */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -621,7 +621,7 @@ h3 {
   font-size: 26px;
 }
 
-/* ---------- Shop header ---------- */
+/* ---------- Encabezado de la tienda ---------- */
 .shop-header {
   position: sticky;
   top: 0;
@@ -833,7 +833,7 @@ h3 {
   }
 }
 
-/* ---------- Catalog ---------- */
+/* ---------- Catálogo ---------- */
 .promo {
   position: relative;
   min-height: 220px;
@@ -1066,7 +1066,7 @@ h3 {
   }
 }
 
-/* ---------- Product detail ---------- */
+/* ---------- Detalle de producto ---------- */
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -1137,7 +1137,7 @@ h3 {
   }
 }
 
-/* ---------- Cart ---------- */
+/* ---------- Carrito ---------- */
 .steps-bar {
   margin: 0;
   padding: 0;
@@ -1365,7 +1365,7 @@ h3 {
   }
 }
 
-/* ---------- Orders ---------- */
+/* ---------- Pedidos ---------- */
 .tracker {
   display: flex;
   overflow: hidden;
@@ -1694,7 +1694,7 @@ h3 {
   }
 }
 
-/* ---------- Token page ---------- */
+/* ---------- Página de tokens ---------- */
 .two-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1731,7 +1731,7 @@ h3 {
   color: #ff8a80;
 }
 
-/* ---------- Checkout ---------- */
+/* ---------- Pago ---------- */
 .checkout-section {
   display: flex;
   flex-direction: column;
@@ -1820,7 +1820,7 @@ h3 {
   background: #1b1b1b;
 }
 
-/* Dark map from the standard OSM tiles */
+/* Mapa oscuro a partir de los tiles estándar de OSM */
 .map-osm .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
 }
@@ -1955,7 +1955,7 @@ h3 {
   color: var(--muted);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Pie de página ---------- */
 .shop-content {
   min-height: calc(100vh - 76px - 150px);
 }

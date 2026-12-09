@@ -13,11 +13,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Configuración de mensajería del lado productor. ms-pedidos solo publica, así que declara los
- * exchanges a los que envía; las colas y sus bindings los declara quien consume (ms-notificaciones).
- * Declarar un exchange que ya existe con los mismos parámetros no hace nada, así que el orden de arranque no importa.
- */
+/** Declara los exchanges del productor; colas y bindings los declara ms-notificaciones. */
 @Configuration
 @EnableConfigurationProperties(MensajeriaProperties.class)
 public class RabbitConfig {
@@ -42,10 +38,7 @@ public class RabbitConfig {
         return new JacksonJsonMessageConverter();
     }
 
-    /**
-     * Plantilla con confirmaciones del broker: si RabbitMQ no acepta el mensaje (nack) o no hay ninguna
-     * cola que lo reciba (return, por mandatory=true), queda registrado en el log.
-     */
+    /** Plantilla con confirmaciones: registra en el log los nack y los mensajes sin cola (mandatory). */
     @Bean
     RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory, MessageConverter jsonMessageConverter) {
         RabbitTemplate template = new RabbitTemplate(connectionFactory);

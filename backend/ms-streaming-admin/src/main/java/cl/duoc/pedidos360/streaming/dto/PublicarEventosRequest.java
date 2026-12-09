@@ -5,11 +5,9 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Eventos de prueba para la demo, publicados en pedidos.actividad.
+ * Eventos de prueba para la demo en pedidos.actividad.
  *
- * @param escenario VALIDO (un pedido completo: creado, pagado y entregado), INVALIDO (JSON ilegible),
- *                  INCOMPLETO (JSON sin pedidoId), FALLO_TRANSITORIO (válido, con el header que hace fallar a la
- *                  analítica) o LOTE (muchos pedidos de una vez, para ver el lag y la distribución por partición)
+ * @param escenario VALIDO, INVALIDO, INCOMPLETO, FALLO_TRANSITORIO o LOTE
  * @param cantidad  pedidos del lote (solo LOTE)
  */
 public record PublicarEventosRequest(

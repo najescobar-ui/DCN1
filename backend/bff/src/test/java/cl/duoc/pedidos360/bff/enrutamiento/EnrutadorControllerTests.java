@@ -27,10 +27,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.sun.net.httpserver.HttpServer;
 
-/**
- * El BFF como punto de entrada: reenvía al microservicio según el prefijo, con el token, y aplica la
- * autorización por rol antes de reenviar. Un servidor HTTP local hace de microservicio.
- */
+/** BFF como punto de entrada: enrutamiento y autorización por rol; un servidor HTTP local hace de microservicio. */
 @SpringBootTest
 @AutoConfigureMockMvc
 class EnrutadorControllerTests {
@@ -98,8 +95,7 @@ class EnrutadorControllerTests {
 
     @Test
     void reenviaAlMicroservicioConLaQuery() throws Exception {
-        // El reenvío del header Authorization (token relay) se verifica contra AWS en infra/smoke-test.sh:
-        // aquí el token lo simula jwt() y no viaja como header.
+        // El token relay se prueba en infra/smoke-test.sh; aquí jwt() no envía el header.
         mvc.perform(get("/api/productos").queryParam("categoria", "Pizzas").with(jwt().authorities(CLIENTE)))
                 .andExpect(status().isOk())
                 .andExpect(content().json("[{\"id\":1}]"));

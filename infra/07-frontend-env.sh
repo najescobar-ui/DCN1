@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Escribe frontend/.env.production y frontend/.env.development con los valores de Cognito y API Gateway
-# guardados en state.env. Se corre después de 02 y 04, y cada vez que cambie el user pool o la API.
+# Genera los .env del frontend con Cognito y API Gateway desde state.env.
+# Correr después de 02 y 04, o si cambia el user pool o la API.
 source "$(dirname "$0")/lib.sh"
 FRONT="$INFRA_DIR/../frontend"
 SCOPE="openid email profile pedidos360/productos.read pedidos360/productos.write pedidos360/pedidos.read pedidos360/pedidos.write pedidos360/mensajeria.admin pedidos360/streaming.admin"
@@ -18,6 +18,6 @@ ENV
 }
 
 log "Variables del frontend"
-escribir .env.production "Public client settings (no secrets). Production build."
-escribir .env.development "Public client settings (no secrets). Local dev against the AWS API; to use local backends create .env.development.local with VITE_API_URL= (empty, Vite proxy)."
+escribir .env.production "Configuración pública del cliente (sin secretos). Build de producción."
+escribir .env.development "Configuración pública del cliente (sin secretos). Desarrollo local contra la API de AWS."
 echo "El token de Mapbox (opcional) va aparte en frontend/.env.production.local y .env.development.local: VITE_MAPBOX_TOKEN=pk...."

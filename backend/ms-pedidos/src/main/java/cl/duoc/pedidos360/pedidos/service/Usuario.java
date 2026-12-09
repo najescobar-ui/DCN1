@@ -2,7 +2,7 @@ package cl.duoc.pedidos360.pedidos.service;
 
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
-/** Authenticated caller, taken from the validated Cognito access token. */
+/** Usuario autenticado, tomado del access token de Cognito. */
 public record Usuario(String id, String username, boolean esAdmin) {
 
     public static Usuario from(JwtAuthenticationToken auth) {

@@ -12,10 +12,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 
-/**
- * Maps a Cognito access token to Spring authorities:
- * "scope" claim -> SCOPE_xxx, "cognito:groups" claim -> ROLE_XXX.
- */
+/** Mapea "scope" a SCOPE_xxx y "cognito:groups" a ROLE_XXX. */
 public class CognitoAuthoritiesConverter implements Converter<Jwt, Collection<GrantedAuthority>> {
 
     static final String GROUPS_CLAIM = "cognito:groups";

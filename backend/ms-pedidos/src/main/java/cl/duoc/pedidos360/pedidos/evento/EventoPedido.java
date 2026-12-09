@@ -10,10 +10,9 @@ import cl.duoc.pedidos360.pedidos.model.MetodoPago;
 import cl.duoc.pedidos360.pedidos.model.Pedido;
 
 /**
- * Fotografía de un pedido en el momento de un hecho de negocio. Es lo que viaja por RabbitMQ:
- * los consumidores no necesitan llamar a ms-pedidos para procesarlo.
+ * Foto del pedido que viaja por RabbitMQ; los consumidores no necesitan llamar a ms-pedidos.
  *
- * @param eventoId identificador único; los consumidores lo usan para no procesar dos veces el mismo mensaje
+ * @param eventoId id único para descartar duplicados
  */
 public record EventoPedido(
         UUID eventoId,

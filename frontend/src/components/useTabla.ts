@@ -3,10 +3,7 @@ import { useMemo, useState } from 'react'
 type Valor = string | number | null | undefined
 export type Orden<K extends string> = { columna: K; direccion: 'asc' | 'desc' }
 
-/**
- * Ordena y pagina una lista en el navegador. `valores` indica, por columna, qué valor comparar
- * (por ejemplo, el estado por su posición en el flujo y no alfabéticamente).
- */
+/** Ordena y pagina una lista en el navegador; `valores` define qué comparar por columna. */
 export function useTabla<T, K extends string>(
   filas: T[],
   valores: Record<K, (fila: T) => Valor>,
@@ -43,7 +40,7 @@ export function useTabla<T, K extends string>(
     hasta: Math.min(actual * porPagina, ordenadas.length),
     filas: ordenadas.slice((actual - 1) * porPagina, actual * porPagina),
     irA: (n: number) => setPagina(Math.min(Math.max(1, n), totalPaginas)),
-    // Clic en la misma columna invierte el orden; en otra columna parte ascendente. Vuelve a la página 1.
+    // Misma columna invierte el orden; otra parte ascendente. Vuelve a la página 1.
     ordenarPor: (columna: K) => {
       setOrden((o) => ({ columna, direccion: o.columna === columna && o.direccion === 'asc' ? 'desc' : 'asc' }))
       setPagina(1)

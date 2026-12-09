@@ -25,17 +25,14 @@ public class PagoController {
     public record IniciarPagoRequest(String origen) {
     }
 
-    /** Starts a card payment; the frontend must POST token_ws to the returned url. */
+    /** Inicia un pago con tarjeta; el frontend hace POST de token_ws a la URL devuelta. */
     @PostMapping("/api/pedidos/{id}/pago/webpay")
     public WebpayClient.Transaccion iniciar(@PathVariable Long id, @RequestBody(required = false) IniciarPagoRequest request,
             JwtAuthenticationToken auth) {
         return service.iniciarWebpay(id, Usuario.from(auth), request == null ? null : request.origen());
     }
 
-    /**
-     * Public endpoint Webpay redirects the browser to (GET or form POST). The transaction is
-     * validated server to server with Transbank, then the browser goes back to the frontend.
-     */
+    /** Retorno público desde Webpay (GET o POST); valida con Transbank y redirige al frontend. */
     @RequestMapping(path = "/api/pagos/webpay/retorno", method = { RequestMethod.GET, RequestMethod.POST })
     public ResponseEntity<Void> retorno(@RequestParam(name = "token_ws", required = false) String tokenWs,
             @RequestParam(name = "TBK_TOKEN", required = false) String tbkToken,

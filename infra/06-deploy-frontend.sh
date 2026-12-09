@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the React app and publishes it to Amplify Hosting (manual zip deployment).
-# Usage: [BRANCH=preview] ./06-deploy-frontend.sh   (main = production, preview = review before merging)
+# Compila el frontend y lo publica en Amplify (deploy manual por zip).
+# Uso: [BRANCH=preview] ./06-deploy-frontend.sh   (main = producción, preview = revisión)
 source "$(dirname "$0")/lib.sh"
 BRANCH=${BRANCH:-main}
 

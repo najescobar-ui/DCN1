@@ -10,7 +10,7 @@ import { NoAutorizadoPage } from './pages/NoAutorizadoPage'
 import { PedidosPage } from './pages/PedidosPage'
 import { ProductoPage } from './pages/ProductoPage'
 
-// Heavier screens (map, admin, token inspector) load on demand.
+// Pantallas pesadas (mapa, admin, inspector de tokens) se cargan bajo demanda.
 const CarritoPage = lazy(() => import('./pages/CarritoPage').then((m) => ({ default: m.CarritoPage })))
 const PerfilPage = lazy(() => import('./pages/PerfilPage').then((m) => ({ default: m.PerfilPage })))
 const AdminPedidosPage = lazy(() => import('./pages/admin/AdminPedidosPage').then((m) => ({ default: m.AdminPedidosPage })))

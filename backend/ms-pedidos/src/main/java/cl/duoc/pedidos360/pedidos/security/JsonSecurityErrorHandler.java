@@ -15,10 +15,7 @@ import org.springframework.stereotype.Component;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- * Keeps the standard WWW-Authenticate header (RFC 6750) and adds a
- * problem+json body so the frontend gets a readable 401/403.
- */
+/** Mantiene WWW-Authenticate (RFC 6750) y agrega un cuerpo problem+json en 401/403. */
 @Component
 public class JsonSecurityErrorHandler implements AuthenticationEntryPoint, AccessDeniedHandler {
 

@@ -104,7 +104,7 @@ export const CashIcon = (p: IconProps) => (
   </Icon>
 )
 
-/* Brand glyphs (simplified outlines) */
+/* Íconos de marcas (contornos simplificados) */
 export const InstagramIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="3" y="3" width="18" height="18" rx="5" />

@@ -8,10 +8,10 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Mueve los offsets de un grupo en un tópico (para reprocesar o para saltarse lo acumulado).
+ * Mueve los offsets de un grupo en un tópico.
  *
- * @param destino   INICIO (reprocesa todo lo retenido), FIN (descarta lo pendiente) o FECHA
- * @param desde     con destino FECHA, el primer evento a partir de este instante
+ * @param destino INICIO (reprocesa todo), FIN (descarta lo pendiente) o FECHA
+ * @param desde   instante de inicio cuando el destino es FECHA
  */
 public record ResetOffsetsRequest(
         @NotBlank(message = "es obligatorio") @Pattern(regexp = Nombres.PATRON_GRUPO, message = Nombres.MENSAJE_GRUPO) String topico,

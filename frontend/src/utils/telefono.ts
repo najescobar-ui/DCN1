@@ -1,4 +1,4 @@
-/** Chilean mobile: 9 digits starting with 9, optionally with +56. */
+/** Móvil chileno: 9 dígitos que parten con 9, con +56 opcional. */
 export function telefonoValido(value: string): boolean {
   return /^(\+?56)?9\d{8}$/.test(value.replace(/[\s-]/g, ''))
 }
