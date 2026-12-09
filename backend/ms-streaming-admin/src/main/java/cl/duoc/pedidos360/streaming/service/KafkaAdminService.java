@@ -72,10 +72,7 @@ import cl.duoc.pedidos360.streaming.exception.OperacionInvalidaException;
 import cl.duoc.pedidos360.streaming.exception.OperacionRechazadaException;
 import cl.duoc.pedidos360.streaming.exception.RecursoNoEncontradoException;
 
-/**
- * Toda la administración de Kafka pasa por aquí: es la única clase que conoce el cliente Admin. Los controladores
- * solo validan la entrada y llaman a estos métodos.
- */
+/** Única clase que usa el cliente Admin de Kafka. */
 @Service
 public class KafkaAdminService {
 
@@ -255,8 +252,8 @@ public class KafkaAdminService {
     }
 
     /**
-     * Mueve los offsets confirmados del grupo. Kafka solo lo permite si el grupo no tiene consumidores activos (si
-     * no, ellos mismos volverían a confirmar sus offsets): primero hay que detenerlo.
+     * Mueve los offsets confirmados del grupo.
+     * Kafka lo exige sin consumidores activos: primero hay que detenerlo.
      */
     public ResetResultado resetearOffsets(String id, ResetOffsetsRequest req) {
         ConsumerGroupDescription g = describirGrupo(id);

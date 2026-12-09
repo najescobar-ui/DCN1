@@ -37,7 +37,7 @@ public class PagoService {
         this.properties = properties;
     }
 
-    /** Creates a Webpay transaction for the order; the frontend then posts token_ws to the returned URL. */
+    /** Crea la transacción Webpay del pedido; el frontend envía token_ws a la URL devuelta. */
     @Transactional
     public WebpayClient.Transaccion iniciarWebpay(Long pedidoId, Usuario usuario, String origen) {
         Pedido pedido = pedidoService.buscarAutorizado(pedidoId, usuario);
@@ -47,7 +47,7 @@ public class PagoService {
         if (pedido.getEstadoPago() == EstadoPago.PAGADO || pedido.getEstado() == EstadoPedido.CANCELADO) {
             throw new OperacionNoPermitidaException("El pedido ya esta pagado o fue cancelado");
         }
-        // buy_order: max 26 chars, unique per attempt.
+        // buy_order: máx. 26 caracteres, único por intento.
         String buyOrder = "P360-" + pedido.getId() + "-" + Long.toString(System.currentTimeMillis(), 36);
         WebpayClient.Transaccion transaccion = webpay.crear(buyOrder, String.valueOf(pedido.getId()),
                 pedido.getTotal().longValueExact());
@@ -56,8 +56,8 @@ public class PagoService {
     }
 
     /**
-     * Handles the customer coming back from Webpay and returns where to send the browser.
-     * token_ws alone = finished payment (commit it); TBK_TOKEN = cancelled; neither = timeout.
+     * Procesa el retorno desde Webpay y devuelve a dónde redirigir.
+     * Solo token_ws = pago terminado; TBK_TOKEN = anulado; ninguno = timeout.
      */
     @Transactional
     public URI procesarRetorno(String tokenWs, String tbkToken, String ordenCompra) {

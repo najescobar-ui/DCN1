@@ -26,7 +26,7 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Cognito "sub" of the customer who placed the order. */
+    /** "sub" de Cognito del cliente. */
     @Column(name = "cliente_id", nullable = false, length = 64)
     private String clienteId;
 
@@ -47,7 +47,7 @@ public class Pedido {
     @Column(nullable = false, length = 20)
     private EstadoPedido estado = EstadoPedido.PENDIENTE;
 
-    // Payment columns are nullable in the database so rows created before payments existed stay valid.
+    // Columnas de pago nullable para no invalidar pedidos antiguos.
     @Enumerated(EnumType.STRING)
     @Column(name = "metodo_pago", length = 20)
     private MetodoPago metodoPago;
@@ -56,18 +56,18 @@ public class Pedido {
     @Column(name = "estado_pago", length = 20)
     private EstadoPago estadoPago = EstadoPago.PENDIENTE;
 
-    /** Webpay transaction token of the last payment attempt. */
+    /** Token Webpay del último intento de pago. */
     @Column(name = "pago_token", length = 100, unique = true)
     private String pagoToken;
 
     @Column(name = "pago_autorizacion", length = 20)
     private String pagoAutorizacion;
 
-    /** Last 4 digits of the card, as returned by Webpay. */
+    /** Últimos 4 dígitos de la tarjeta, según Webpay. */
     @Column(name = "pago_tarjeta", length = 8)
     private String pagoTarjeta;
 
-    /** Frontend origin that started the payment, to send the customer back after Webpay. */
+    /** Origen del frontend que inició el pago, para el retorno desde Webpay. */
     @Column(name = "pago_origen", length = 200)
     private String pagoOrigen;
 

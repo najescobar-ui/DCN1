@@ -17,10 +17,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-/**
- * Errores en formato problem+json (RFC 7807). Los de validación incluyen un mapa "errores" campo → motivo
- * para que el frontend pueda mostrarlos junto a cada campo.
- */
+/** Errores en problem+json (RFC 7807); los de validación traen "errores" por campo. */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 

@@ -14,11 +14,8 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import cl.duoc.pedidos360.pedidos.evento.EventoPedido;
 
 /**
- * Productor: traduce los eventos de negocio (EventoPedido) a mensajes RabbitMQ.
- *
- * Se ejecuta después del commit, así nunca se anuncia un pedido que terminó en rollback. Si RabbitMQ no
- * está disponible el error queda en el log y la operación del cliente sigue su curso: la mensajería es
- * asíncrona y no puede tumbar la lógica existente.
+ * Traduce los EventoPedido a mensajes RabbitMQ tras el commit.
+ * Si RabbitMQ cae, el error queda en el log y el pedido sigue.
  */
 @Component
 public class PublicadorEventosRabbit {
@@ -42,7 +39,7 @@ public class PublicadorEventosRabbit {
                     rk.pedidoEstado() + "." + evento.estado().name().toLowerCase(Locale.ROOT), evento);
             case PAGO_APROBADO -> {
                 enviar(props.exchanges().eventos(), rk.pagoAprobado(), evento);
-                // Además del evento, se encarga el comprobante por el exchange direct.
+                // Además, encarga el comprobante por el exchange direct.
                 enviar(props.exchanges().comandos(), rk.generarComprobante(), evento);
             }
             case PAGO_RECHAZADO -> enviar(props.exchanges().eventos(), rk.pagoRechazado(), evento);

@@ -1,4 +1,4 @@
-/** Role assigned by the backend to users without a Cognito group; kept in sync with default-role. */
+/** Rol por defecto para usuarios sin grupo en Cognito (igual que default-role del backend). */
 export const DEFAULT_ROLE = 'CLIENTE'
 
 export interface AccessTokenClaims {
@@ -13,7 +13,7 @@ export interface AccessTokenClaims {
   [claim: string]: unknown
 }
 
-/** Reads the JWT payload. Only for display/UI decisions: the signature is verified by the backend. */
+/** Lee el payload del JWT solo para la UI; la firma la valida el backend. */
 export function decodeJwt(token: string | undefined): AccessTokenClaims | null {
   const payload = token?.split('.')[1]
   if (!payload) {

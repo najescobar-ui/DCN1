@@ -49,7 +49,7 @@ export function PedidosPage() {
   const [params, setParams] = useSearchParams()
   const [pagando, setPagando] = useState(false)
 
-  // Result of the Webpay redirect (?pago=aprobado|rechazado|anulado|error).
+  // Resultado del retorno de Webpay (?pago=aprobado|rechazado|anulado|error).
   useEffect(() => {
     const resultado = RESULTADO_PAGO[params.get('pago') ?? '']
     if (resultado) {
@@ -60,7 +60,7 @@ export function PedidosPage() {
     }
   }, [params, setParams])
 
-  // Momento de la última carga: sirve para saber si el último pedido se entregó hace poco.
+  // Hora de la última carga, para saber si el pedido se entregó hace poco.
   const [cargadoEn, setCargadoEn] = useState(0)
 
   const cargar = useCallback(() => {
@@ -78,8 +78,7 @@ export function PedidosPage() {
     api.productos().then(setProductos, () => undefined)
   }, [cargar])
 
-  // Se destaca el último pedido mientras está en curso o recién entregado (para mostrar "¡Que lo
-  // disfrutes!"); si no, otro pedido que siga en curso. Los pedidos vienen del más nuevo al más antiguo.
+  // Destaca el último pedido si está en curso o recién entregado; si no, otro en curso.
   const activo = useMemo(() => {
     const ultimo = pedidos?.[0]
     const recienEntregado =
@@ -89,8 +88,7 @@ export function PedidosPage() {
   }, [pedidos, cargadoEn])
   const enCurso = !!pedidos?.some((p) => EN_CURSO.includes(p.estado))
 
-  // Mientras hay un pedido en curso, se consulta su estado periódicamente (solo con la pestaña visible),
-  // así el cliente ve los cambios que hace el admin sin recargar.
+  // Con un pedido en curso se consulta su estado periódicamente (solo con la pestaña visible).
   useEffect(() => {
     if (!enCurso) return
     const timer = setInterval(() => {
@@ -99,7 +97,7 @@ export function PedidosPage() {
     return () => clearInterval(timer)
   }, [enCurso, cargar])
   const historial = useMemo(() => (pedidos ?? []).filter((p) => p !== activo), [pedidos, activo])
-  // El estado se ordena por su posición en el flujo (Recibido → Entregado → Cancelado), no alfabéticamente.
+  // Estado ordenado por su posición en el flujo, no alfabéticamente.
   const tabla = useTabla(
     historial,
     {
@@ -118,7 +116,7 @@ export function PedidosPage() {
       notify.ok(`Pedido ${codigoPedido(pedido.id)} cancelado`)
       cargar()
     } catch {
-      // The interceptor already showed the error.
+      // El interceptor ya mostró el error.
     }
   }
 
@@ -219,7 +217,7 @@ export function PedidosPage() {
               {FLUJO.map((estado, i) => {
                 const actual = FLUJO.indexOf(activo.estado)
                 const clase = i === actual ? 'done now' : i < actual ? 'done' : ''
-                // Solo se guardan la creación y el último cambio: los pasos intermedios ya cumplidos llevan ✓.
+                // Solo se guardan creación y último cambio; los pasos intermedios llevan ✓.
                 const tiempo = i === 0 ? hora(activo.creadoEn) : i === actual ? hora(activo.actualizadoEn) : '✓'
                 return (
                   <li key={estado} className={clase}>

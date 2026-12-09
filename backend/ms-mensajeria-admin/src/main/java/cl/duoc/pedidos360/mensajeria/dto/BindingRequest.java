@@ -5,11 +5,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Enlace exchange → cola. Se usa para crear (POST) y para eliminar (DELETE) un binding.
+ * Binding exchange → cola; se usa al crear y al eliminar.
  *
- * @param exchange   exchange de origen
- * @param cola       cola de destino
- * @param routingKey clave o patrón; vacío es válido (fanout)
+ * @param routingKey clave o patrón; vacío vale para fanout
  */
 public record BindingRequest(
         @NotBlank(message = "es obligatorio") @Pattern(regexp = Nombres.PATRON_NOMBRE, message = Nombres.MENSAJE_NOMBRE) String exchange,

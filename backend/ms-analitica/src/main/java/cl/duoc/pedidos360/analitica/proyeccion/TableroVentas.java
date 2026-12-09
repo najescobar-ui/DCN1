@@ -17,8 +17,8 @@ import cl.duoc.pedidos360.analitica.evento.MetricaVentas;
 import cl.duoc.pedidos360.analitica.evento.MetricaVentas.ProductoVendido;
 
 /**
- * Caso de uso 3 · tablero del administrador. Guarda la última versión de cada ventana que llega por
- * ventas.metricas (igual que la compactación del tópico) y arma el resumen de la última hora.
+ * Caso de uso 3: tablero del administrador.
+ * Guarda la última versión de cada ventana y resume la última hora.
  */
 @Service
 public class TableroVentas {
@@ -33,7 +33,7 @@ public class TableroVentas {
 
     public synchronized void registrar(MetricaVentas m) {
         MetricaVentas actual = ventanas.get(m.ventana());
-        // Si llega una versión más vieja de la misma ventana (relectura del log), se queda la más nueva.
+        // Si llega una versión más vieja de la ventana, se conserva la más nueva.
         if (actual == null || !m.generadoEn().isBefore(actual.generadoEn())) {
             ventanas.put(m.ventana(), m);
         }
@@ -72,9 +72,7 @@ public class TableroVentas {
                 new ArrayList<>(ventanas.values()), ultimaActualizacion);
     }
 
-    /**
-     * @param ventanas ventanas de la última hora, de la más antigua a la más reciente
-     */
+    /** @param ventanas ventanas de la última hora, de la más antigua a la más reciente */
     public record Resumen(long pedidosCreados, long pedidosPagados, long pedidosCancelados, long unidadesVendidas,
             BigDecimal montoPagado, BigDecimal ticketPromedio, List<ProductoVendido> topProductos,
             Map<String, Long> porMetodoPago, List<MetricaVentas> ventanas, Instant actualizadoEn) {

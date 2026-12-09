@@ -37,8 +37,8 @@ import cl.duoc.pedidos360.analitica.proyeccion.SeguimientoPedidos;
 import cl.duoc.pedidos360.analitica.proyeccion.TableroVentas;
 
 /**
- * Flujo completo contra un broker Kafka embebido: los tres grupos consumen, la analítica publica el evento
- * derivado que alimenta al tablero, y los eventos malos terminan en la DLT sin bloquear a nadie.
+ * Flujo completo con Kafka embebido: los tres grupos, la métrica derivada en el tablero
+ * y los eventos malos en la DLT sin bloquear la partición.
  */
 @SpringBootTest(properties = {
         "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",

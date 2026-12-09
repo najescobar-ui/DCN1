@@ -14,10 +14,7 @@ import org.springframework.web.client.RestClientResponseException;
 import cl.duoc.pedidos360.pedidos.exception.ProductoNoDisponibleException;
 import cl.duoc.pedidos360.pedidos.exception.ServicioNoDisponibleException;
 
-/**
- * Calls ms-productos forwarding the caller's access token (token relay),
- * so ms-productos applies its own JWT validation too.
- */
+/** Llama a ms-productos reenviando el token del usuario (token relay). */
 @Component
 public class ProductosClient {
 

@@ -1,7 +1,4 @@
-/**
- * Company contact and payment data shown in the store.
- * Company, bank and social data are FICTITIOUS demo values.
- */
+/** Datos de contacto y pago de la empresa (ficticios, solo demo). */
 export const EMPRESA = {
   nombre: 'Pedidos360 SpA',
   rut: '76.360.360-0',
@@ -9,10 +6,7 @@ export const EMPRESA = {
   banco: 'Banco de Chile',
   tipoCuenta: 'Cuenta Corriente',
   numeroCuenta: '00-360-36036-00',
-  /**
-   * Business WhatsApp in international format without "+". Empty in this demo: the links then open
-   * WhatsApp's share screen with the message ready, and the user picks the recipient.
-   */
+  /** WhatsApp en formato internacional sin "+". Vacío: el usuario elige el destinatario. */
   whatsapp: '',
   redes: {
     instagram: 'https://www.instagram.com/',
@@ -23,7 +17,7 @@ export const EMPRESA = {
 export const whatsappLink = (mensaje: string) =>
   `https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(mensaje)}`
 
-/** Transbank integration (sandbox) test card, shown to the user so the demo can be paid. */
+/** Tarjeta de prueba de Transbank (integración) para pagar en la demo. */
 export const TARJETA_PRUEBA = {
   numero: '4051 8856 0044 6623',
   cvv: '123',

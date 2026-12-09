@@ -91,7 +91,7 @@ Al terminar cada sesión, el lab apaga la EC2 y RDS. Cognito, API Gateway y Ampl
 infra/encender.sh
 ```
 
-Enciende RDS y las dos EC2 (backend y mensajería) si están apagadas y espera a que los cinco servicios respondan `UP`. Los de la EC2 backend arrancan con systemd y los de mensajería con Docker (`restart: unless-stopped`); las IPs elásticas no cambian. Como solo el BFF (8080) está expuesto, la salud de cada servicio se revisa por SSH dentro de cada EC2: si cambiaste de red, corre antes `infra/ssh-mi-ip.sh` e `infra/10-rabbitmq-ec2.sh`.
+Enciende RDS y las dos EC2 (backend y mensajería) si están apagadas y espera a que los cinco servicios respondan `UP`. Los de la EC2 backend arrancan con systemd y los de mensajería con Docker (`restart: unless-stopped`); las IPs elásticas no cambian. Como solo el BFF (8080) está expuesto, la salud de cada servicio se revisa por SSH dentro de cada EC2: si cambiaste de red, corre antes `infra/mi-ip.sh`.
 
 ### 4.2 Verificar que todo funciona
 
@@ -103,10 +103,11 @@ Debe terminar con **`Resultado: 55 OK, 0 con diferencias`** (29 de la API, 11 de
 
 ### 4.3 Si cambiaste de red (casa, Duoc, celular)
 
-La EC2 solo acepta SSH desde las IPs autorizadas. Si `05-deploy-backend.sh` se queda pegado o dice "Operation timed out":
+Las tres EC2 solo aceptan SSH, la consola de RabbitMQ (15672) y Kafka UI (8090) desde las IPs autorizadas. Si un despliegue se queda pegado en SSH, dice "Operation timed out" o las consolas no cargan:
 
 ```bash
-infra/ssh-mi-ip.sh
+infra/mi-ip.sh             # agrega tu IP actual en los tres security groups
+infra/mi-ip.sh --limpiar   # además revoca las IPs anteriores en esos puertos
 ```
 
 ### 4.4 Mensajería (RabbitMQ)
@@ -322,7 +323,7 @@ La mayoría de los valores salen de `state.env` o de la cuenta, así que en otro
 |---|---|---|
 | `explicit deny ... voc-cancel-cred` | Venció la sesión del lab | Sección 2: nuevas credenciales |
 | La API responde 503, el catálogo no carga | EC2 o RDS apagadas | `infra/encender.sh` |
-| `05-deploy-backend.sh` o `encender.sh` se quedan pegados en SSH | Cambió tu IP pública | `infra/ssh-mi-ip.sh` (y `infra/10-rabbitmq-ec2.sh` para la EC2 de mensajería) |
+| `05-deploy-backend.sh` o `encender.sh` se quedan pegados en SSH | Cambió tu IP pública | `infra/mi-ip.sh` |
 | La API responde 502 en `/api/notificaciones` o `/api/mensajeria/*` | El BFF no alcanza la EC2 de mensajería (apagada, o `NOTIFICACIONES_URL`/`MENSAJERIA_URL` con una IP privada vieja) | `infra/encender.sh`; si se recreó la EC2, `infra/05-deploy-backend.sh` |
 | `curl http://<EC2_IP>:8081` no responde | Es lo esperado: solo el BFF (8080) está expuesto | Probar dentro de la EC2: `curl localhost:8081/actuator/health` |
 | El sitio dice "No se pudo contactar la API (red o CORS)" en el preview o en local | CORS solo acepta producción | `CORS_DEV=1 infra/04-apigw.sh` |

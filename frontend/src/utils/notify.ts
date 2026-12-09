@@ -5,7 +5,7 @@ export interface Notification {
 
 type Listener = (notification: Notification) => void
 const listeners = new Set<Listener>()
-// Kept until a listener exists: a page effect can fire before the layout's Toast subscribes.
+// Se guarda hasta que haya listener: un efecto puede correr antes de que el Toast se suscriba.
 let pending: Notification | null = null
 
 function emit(notification: Notification) {
@@ -16,7 +16,7 @@ function emit(notification: Notification) {
   listeners.forEach((l) => l(notification))
 }
 
-/** Tiny event bus so non-React code (the axios interceptor) can show notifications. */
+/** Bus de eventos mínimo para que código fuera de React (interceptor axios) muestre avisos. */
 export const notify = {
   ok: (text: string) => emit({ kind: 'ok', text }),
   error: (text: string) => emit({ kind: 'error', text }),

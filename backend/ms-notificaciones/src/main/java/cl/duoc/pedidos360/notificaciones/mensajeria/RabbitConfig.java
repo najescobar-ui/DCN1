@@ -17,18 +17,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Topología RabbitMQ de ms-notificaciones. Aquí se declara todo lo que el microservicio necesita en el
- * broker; RabbitAdmin lo crea al conectarse (si ya existe con los mismos parámetros, no hace nada).
- *
- * Rutas de mensajería:
- * <pre>
- *  pedidos.eventos  (topic)  --pedido.# / pago.#------> notificaciones.pedidos --rechazo--> pedidos.dlx --> notificaciones.pedidos.dlq
- *  pedidos.comandos (direct) --comprobante.generar----> comprobantes.generar   --rechazo--> pedidos.dlx --> comprobantes.generar.dlq
- *  pedidos.eventos  (topic)  --#----------------------> auditoria.eventos      --rechazo--> pedidos.dlx --> auditoria.eventos.dlq
- * </pre>
- * Las colas son quorum (replicadas en los dos nodos del clúster). Cada una tiene su DLQ: un mensaje llega
- * ahí cuando el consumidor lo rechaza sin reencolar (basicNack con requeue=false), cuando vence su TTL o
- * cuando la cola supera su largo máximo. Cada DLQ tiene su propio listener que registra el mensaje.
+ * Topología RabbitMQ: exchanges, colas quorum, bindings y una DLQ por cola.
+ * RabbitAdmin la declara al conectarse.
  */
 @Configuration
 @EnableConfigurationProperties(MensajeriaProperties.class)
@@ -132,11 +122,7 @@ public class RabbitConfig {
 
     // ---------- Consumidores ----------
 
-    /**
-     * Fábrica de los @RabbitListener: confirmación MANUAL (ConfirmadorMensajes decide ack o nack en cada
-     * mensaje) y prefetch limitado. defaultRequeueRejected=false es solo una red de seguridad: si algo
-     * escapara al confirmador, el contenedor no reencola en bucle; el flujo normal nunca depende de ella.
-     */
+    /** Listeners con ACK manual y prefetch limitado; sin reencolar por defecto para evitar bucles. */
     @Bean
     SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(
             SimpleRabbitListenerContainerFactoryConfigurer configurer, ConnectionFactory connectionFactory) {
@@ -148,10 +134,7 @@ public class RabbitConfig {
         return factory;
     }
 
-    /**
-     * Cola quorum con su DLX. El delivery-limit del broker es una red de seguridad por encima de los
-     * reintentos que controla el consumidor (por si un consumidor muere antes de confirmar).
-     */
+    /** Cola quorum con DLX; el delivery-limit respalda los reintentos del consumidor. */
     private Queue colaConDlq(MensajeriaProperties.Cola cola) {
         return QueueBuilder.durable(cola.nombre())
                 .quorum()
@@ -164,11 +147,7 @@ public class RabbitConfig {
                 .build();
     }
 
-    /**
-     * DLQ de una cola: quorum, sin DLX propio. Su listener registra y confirma cada mensaje; el TTL y el largo
-     * máximo limpian lo que quede si el listener está detenido. El delivery-limit evita un bucle si el
-     * registro falla de forma permanente.
-     */
+    /** DLQ quorum sin DLX; TTL y largo máximo la limpian y el delivery-limit evita bucles. */
     private Queue dlq(MensajeriaProperties.Cola cola) {
         return QueueBuilder.durable(props.dlqDe(cola))
                 .quorum()

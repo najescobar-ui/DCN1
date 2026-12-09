@@ -5,10 +5,7 @@ import java.util.Set;
 public enum EstadoPedido {
     PENDIENTE, CONFIRMADO, DESPACHADO, ENTREGADO, CANCELADO;
 
-    /**
-     * Transiciones permitidas: el pedido solo avanza en orden, y solo se puede cancelar antes
-     * de salir a reparto. ENTREGADO y CANCELADO son estados finales.
-     */
+    /** Solo avanza en orden y se cancela antes del reparto; ENTREGADO y CANCELADO son finales. */
     public Set<EstadoPedido> siguientes() {
         return switch (this) {
             case PENDIENTE -> Set.of(CONFIRMADO, CANCELADO);

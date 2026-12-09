@@ -14,12 +14,7 @@ import cl.duoc.pedidos360.mensajeria.dto.Respuestas.PublicacionInfo;
 import cl.duoc.pedidos360.mensajeria.service.RabbitAdminService;
 import jakarta.validation.Valid;
 
-/**
- * <pre>
- * GET  /api/mensajeria/cluster   nombre, versión y nodos del clúster
- * POST /api/mensajeria/messages  publica un mensaje de prueba (202)
- * </pre>
- */
+/** GET /cluster: datos del clúster. POST /messages: publica un mensaje de prueba (202). */
 @RestController
 @RequestMapping("/api/mensajeria")
 public class ClusterController {

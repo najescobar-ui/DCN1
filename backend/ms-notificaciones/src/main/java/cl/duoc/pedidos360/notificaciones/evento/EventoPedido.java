@@ -6,10 +6,7 @@ import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-/**
- * Contrato del mensaje que publica ms-pedidos. Los estados viajan como texto para que un estado nuevo
- * en ms-pedidos no rompa la lectura aquí.
- */
+/** Evento que publica ms-pedidos. Los estados van como texto para tolerar estados nuevos. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record EventoPedido(
         UUID eventoId,

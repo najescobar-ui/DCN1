@@ -5,9 +5,8 @@ import java.util.SequencedSet;
 import java.util.UUID;
 
 /**
- * Recuerda los últimos eventoId procesados para que una proyección no cuente dos veces el mismo hecho. Pasa en
- * dos casos normales de Kafka: al rehidratar desde el log y luego retomar desde el offset del grupo, y cuando un
- * rebalance entrega a otro consumidor un lote cuyo offset aún no se había confirmado (entrega al menos una vez).
+ * Últimos eventoId procesados, para no contar dos veces un evento.
+ * Los duplicados aparecen al rehidratar o tras un rebalance (entrega al menos una vez).
  */
 final class EventosVistos {
 

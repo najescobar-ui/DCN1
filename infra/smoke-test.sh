@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# End-to-end evidence through API Gateway: every route with no token, bad token, CLIENTE and ADMIN.
+# Prueba end-to-end por API Gateway: cada ruta sin token, token malo, CLIENTE y ADMIN.
 source "$(dirname "$0")/lib.sh" >/dev/null
 DIR="$(dirname "$0")"
 CLIENTE=$("$DIR/get-token.sh" cliente1 "$CLIENTE_PASSWORD")
 ADMIN=$("$DIR/get-token.sh" admin "$ADMIN_PASSWORD")
-# Change one character in the middle of the signature (the last base64url char is partly padding).
+# Cambia un carácter al medio de la firma (el último es en parte padding).
 tamper() { python3 -c 'import sys;h,p,s=sys.argv[1].split(".");i=len(s)//2;c="A" if s[i]!="A" else "B";print(".".join([h,p,s[:i]+c+s[i+1:]]))' "$1"; }
 TAMPERED=$(tamper "$CLIENTE")
 
@@ -13,7 +13,7 @@ echo "cliente1 access token: $(claims "$CLIENTE")"
 echo "admin    access token: $(claims "$ADMIN")"
 
 PASS=0; FAIL=0
-check() {  # expected label method path token [body]
+check() {  # esperado etiqueta método ruta token [body]
   local args=(-s -o /tmp/pedidos360-body -w '%{http_code}' -X "$3" "$API_URL$4")
   [ -n "$5" ] && args+=(-H "Authorization: Bearer $5")
   [ -n "${6:-}" ] && args+=(-H 'Content-Type: application/json' -d "$6")
@@ -35,7 +35,7 @@ check 200 cliente GET    /api/productos "$CLIENTE"
 check 200 cliente GET    /api/productos/1 "$CLIENTE"
 check 403 cliente POST   /api/productos "$CLIENTE" '{"nombre":"X","categoria":"Pizzas","precio":1000,"stock":1}'
 check 403 cliente DELETE /api/productos/1 "$CLIENTE"
-# Un cliente solo puede tener un pedido en curso: se cierran los que hayan quedado de una corrida anterior.
+# Cierra pedidos en curso de corridas anteriores (máximo uno por cliente).
 curl -s "$API_URL/api/pedidos" -H "Authorization: Bearer $CLIENTE" | python3 -c '
 import sys, json
 siguiente = {"PENDIENTE": "CANCELADO", "CONFIRMADO": "CANCELADO", "DESPACHADO": "ENTREGADO"}
@@ -78,7 +78,7 @@ check 200 admin PUT    /api/productos/8 "$ADMIN" '{"nombre":"Brownie con helado"
 check 404 admin GET    /api/productos/9999 "$ADMIN"
 
 log "Mensajería (RabbitMQ)"
-# El scope mensajeria.admin se pide aparte para no cambiar los tokens de las pruebas anteriores.
+# Token aparte con mensajeria.admin para no alterar los anteriores.
 MQ_ADMIN=$(SCOPE="openid email profile pedidos360/pedidos.read pedidos360/mensajeria.admin" "$INFRA_DIR/get-token.sh" admin "$ADMIN_PASSWORD")
 MQ_CLIENTE=$(SCOPE="openid email profile pedidos360/pedidos.read pedidos360/mensajeria.admin" "$INFRA_DIR/get-token.sh" cliente1 "$CLIENTE_PASSWORD")
 check 401 sin-token GET  /api/mensajeria/queues ""
@@ -109,7 +109,7 @@ check 200 admin     GET    /api/analitica/metricas "$KF_ADMIN"
 check 403 cliente   GET    /api/analitica/metricas "$KF_CLIENTE"
 check 200 admin     GET    /api/analitica/consumidores "$KF_ADMIN"
 check 200 cliente   GET    /api/analitica/seguimiento "$KF_CLIENTE"
-# El clúster real: 3 brokers y cada partición de los dos tópicos con 3 réplicas, todas en el ISR.
+# Verifica 3 brokers y 3 réplicas en ISR por partición.
 curl -s "$API_URL/api/streaming/cluster" -H "Authorization: Bearer $KF_ADMIN" > /tmp/pedidos360-body
 B=$(python3 -c 'import json;print(len(json.load(open("/tmp/pedidos360-body"))["brokers"]))')
 if [ "$B" = 3 ]; then PASS=$((PASS+1)); echo "OK 3 brokers en el clúster"; else FAIL=$((FAIL+1)); echo "XX brokers: $B"; fi

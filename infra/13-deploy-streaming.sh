@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Despliega deploy/streaming en la EC2 de streaming: compila los dos microservicios, copia el compose, escribe el
-# .env (fuera de git) y ejecuta docker compose up.
-# SOLO_KAFKA=1 levanta únicamente Zookeeper, los brokers y Kafka UI (sin compilar Java).
+# Despliega deploy/streaming: compila, copia compose y .env, y levanta.
+# SOLO_KAFKA=1: solo Zookeeper, brokers y Kafka UI.
 source "$(dirname "$0")/lib.sh"
 export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}
 ROOT="$INFRA_DIR/.."
@@ -32,7 +31,7 @@ if [ "${SOLO_KAFKA:-0}" != 1 ]; then
     scp -q -i "$KEY_FILE" "$ROOT/backend/$svc/target/$svc-0.0.1-SNAPSHOT.jar" "ec2-user@$KAFKA_IP:$DEST/jars/$svc.jar"
   done
 fi
-# KAFKA_HOST es lo que anuncia el listener EXTERNAL: la IP privada, que es la que alcanza ms-pedidos.
+# IP privada anunciada por el listener EXTERNAL (la que alcanza ms-pedidos).
 "${SSH[@]}" "umask 077 && cat > $DEST/.env" <<ENV
 KAFKA_HOST=$KAFKA_PRIVATE_IP
 KAFKA_UI_USER=$KAFKA_UI_USER

@@ -49,13 +49,7 @@ import cl.duoc.pedidos360.mensajeria.exception.RecursoNoEncontradoException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Toda la administración de RabbitMQ pasa por aquí. Los controladores llaman métodos de alto nivel
- * (crearCola, eliminarExchange, ...) y no conocen RabbitAdmin, la API de management ni los argumentos x-*.
- *
- * Escrituras: protocolo AMQP con RabbitAdmin. Lecturas: API HTTP de management, que entrega contadores
- * de mensajes, bindings y nodos (AMQP no permite listar).
- */
+/** Única clase que habla con RabbitMQ: escribe por AMQP (RabbitAdmin) y lee por la API de management. */
 @Service
 public class RabbitAdminService {
 
@@ -125,9 +119,8 @@ public class RabbitAdminService {
     }
 
     /**
-     * Elimina una cola. Las colas del sistema están protegidas. Con soloSiVacia=true se rechaza si quedan
-     * mensajes, para no perderlos por accidente. La revisión se hace aquí porque las colas quorum no
-     * admiten el flag if-empty del protocolo.
+     * Elimina una cola no protegida. Con soloSiVacia=true se rechaza si tiene mensajes
+     * (se revisa aquí porque quorum no admite if-empty).
      */
     public void eliminarCola(String nombre, boolean soloSiVacia) {
         exigirNoProtegido(nombre, "la cola");
@@ -149,15 +142,14 @@ public class RabbitAdminService {
     }
 
     /**
-     * Devuelve los mensajes de una DLQ a la cola donde fallaron (según el header x-death), para
-     * reprocesarlos cuando se corrigió la causa. Usa basicGet sin autoack: un mensaje solo se borra de la
-     * DLQ después de publicarlo de nuevo, así no se pierde si algo falla a mitad de camino.
+     * Devuelve los mensajes de una DLQ a su cola de origen (según x-death).
+     * basicGet sin autoack: el ACK va después de republicar, así no se pierde nada.
      */
     public ReprocesoInfo reprocesarDlq(String nombre) {
         if (!nombre.endsWith(props.sufijoDlq())) {
             throw new OperacionRechazadaException("Solo se reprocesan colas " + props.sufijoDlq());
         }
-        // Solo los mensajes que había al empezar: si uno vuelve a fallar y regresa a la DLQ, no se toma de nuevo.
+        // Solo los mensajes presentes al inicio; los que vuelvan a fallar no se toman de nuevo.
         long pendientes = Math.min(obtenerCola(nombre).listos(), props.maxReproceso());
         int[] conteo = new int[2];
         template.execute(canal -> {
@@ -173,14 +165,12 @@ public class RabbitAdminService {
                     break;
                 }
                 Map<String, Object> headers = new HashMap<>(r.getProps().getHeaders());
-                // Se limpia el historial de rechazos y el conteo de entregas (el mensaje vuelve con sus 3
-                // intentos completos) y los headers de la demostración (el fallo simulado
-                // representa una caída que ya se resolvió).
+                // Limpia x-death, el conteo de entregas y los headers de la demo.
                 headers.keySet().removeIf(h -> h.startsWith("x-death") || h.startsWith("x-first-death")
                         || h.startsWith("x-last-death") || h.equals("x-delivery-count")
                         || props.headersDemo().contains(h));
                 AMQP.BasicProperties propiedades = r.getProps().builder().headers(headers).build();
-                // Exchange por defecto + nombre de cola: llega solo a la cola original, no a todas las del topic.
+                // Exchange por defecto + nombre de cola: llega solo a la cola original.
                 canal.basicPublish("", colaOrigen, propiedades, r.getBody());
                 canal.basicAck(r.getEnvelope().getDeliveryTag(), false);
                 conteo[0]++;
@@ -383,7 +373,7 @@ public class RabbitAdminService {
         }
     }
 
-    /** GET a la API de management. La ruta ya va codificada (los nombres se validan antes de llegar aquí). */
+    /** GET a la API de management con la ruta ya codificada. */
     private JsonNode consultar(String ruta) {
         try {
             JsonNode cuerpo = management.get().uri(URI.create(props.managementUrl() + ruta)).retrieve()

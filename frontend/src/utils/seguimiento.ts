@@ -9,10 +9,7 @@ const PREPARACION: Record<string, string> = {
   Hamburguesas: 'hamburguesa',
 }
 
-/**
- * Imagen del seguimiento según el estado. En preparación depende de lo pedido: si hay una sola
- * de las categorías principales se usa la suya; si hay varias (o ninguna) se usa "preparando todo".
- */
+/** Imagen según el estado; en preparación, la de la categoría si hay una sola, si no "preparando todo". */
 export function imagenSeguimiento(pedido: Pedido, productos: Producto[]): string {
   switch (pedido.estado) {
     case 'PENDIENTE':

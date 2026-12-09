@@ -23,7 +23,7 @@ import cl.duoc.pedidos360.pedidos.model.EstadoPago;
 import cl.duoc.pedidos360.pedidos.model.EstadoPedido;
 import cl.duoc.pedidos360.pedidos.model.MetodoPago;
 
-/** Verifica a qué exchange y routing key va cada tipo de evento, y que un broker caído no propague el error. */
+/** Exchange y routing key por tipo de evento; un broker caído no propaga el error. */
 class PublicadorEventosRabbitTests {
 
     private final RabbitTemplate template = mock(RabbitTemplate.class);

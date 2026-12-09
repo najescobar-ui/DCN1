@@ -8,11 +8,7 @@ import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.jwt.Jwt;
 
-/**
- * Cognito access tokens carry the app client in "client_id" instead of "aud"
- * (ID tokens do use "aud"). The token is accepted only if either one matches
- * an allowed client id.
- */
+/** Acepta el token si client_id (access token) o aud (ID token) es un app client permitido. */
 public class CognitoAudienceValidator implements OAuth2TokenValidator<Jwt> {
 
     private static final OAuth2Error INVALID_AUDIENCE = new OAuth2Error(OAuth2ErrorCodes.INVALID_TOKEN,

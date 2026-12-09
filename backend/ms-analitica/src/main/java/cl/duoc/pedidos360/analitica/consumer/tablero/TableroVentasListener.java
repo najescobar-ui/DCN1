@@ -10,10 +10,7 @@ import cl.duoc.pedidos360.analitica.evento.EventoInvalidoException;
 import cl.duoc.pedidos360.analitica.evento.MetricaVentas;
 import cl.duoc.pedidos360.analitica.proyeccion.TableroVentas;
 
-/**
- * Grupo tablero-ventas sobre ventas.metricas: el tablero del administrador se alimenta del evento derivado, no
- * del tópico de actividad. Este listener deserializa el valor como MetricaVentas (properties de abajo).
- */
+/** Grupo tablero-ventas: lee ventas.metricas y actualiza el tablero del administrador. */
 @Component
 public class TableroVentasListener {
 

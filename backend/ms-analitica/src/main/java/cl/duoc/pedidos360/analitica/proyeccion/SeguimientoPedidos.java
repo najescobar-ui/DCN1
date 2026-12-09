@@ -13,11 +13,7 @@ import org.springframework.stereotype.Service;
 import cl.duoc.pedidos360.analitica.evento.ActividadPedido;
 import cl.duoc.pedidos360.analitica.evento.TipoActividad;
 
-/**
- * Caso de uso 2 · seguimiento de pedidos. Arma, para cada pedido, la línea de tiempo de sus hechos con la
- * partición y el offset por donde llegó cada uno. Como la key del evento es el pedidoId, todos los hechos de un
- * pedido viven en la misma partición y llegan en orden.
- */
+/** Caso de uso 2: línea de tiempo de cada pedido, con la partición y el offset de cada hecho. */
 @Service
 public class SeguimientoPedidos {
 

@@ -31,10 +31,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor;
 import org.springframework.test.web.servlet.MockMvc;
 
-/**
- * API del administrador contra un broker Kafka embebido. El factor de replicación 3 (y la caída de un broker) se
- * prueba contra el clúster real con infra/smoke-test.sh y infra/demo-kafka.sh.
- */
+/** API del administrador contra un Kafka embebido; la replicación 3 se prueba en el clúster real. */
 @SpringBootTest(properties = { "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}", "streaming.admin.timeout=15s" })
 @AutoConfigureMockMvc
 @EmbeddedKafka(partitions = 3, topics = "pedidos.actividad")

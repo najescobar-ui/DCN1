@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# EC2 de streaming: Amazon Linux 2023 + Docker + docker compose. Ahí corre deploy/streaming/docker-compose.yml
-# (3 Zookeeper, 3 brokers Kafka, Kafka UI, ms-analitica y ms-streaming-admin). Es una t3.large (8 GiB): siete JVM
-# no caben en la t3.medium de RabbitMQ. IP elástica para que la consola y el SSH sobrevivan a los apagados del lab.
+# EC2 de streaming (t3.large) con Docker: 3 Zookeeper, 3 brokers, Kafka UI y dos ms.
+# Usa IP elástica para sobrevivir a los apagados del lab.
 source "$(dirname "$0")/lib.sh"
 
 log "Security group de streaming"
@@ -23,9 +22,9 @@ regla() {  # descripción + argumentos de authorize-security-group-ingress
 MI_IP=$(curl -s https://checkip.amazonaws.com)
 regla "SSH desde $MI_IP"                         --protocol tcp --port 22 --cidr "$MI_IP/32"
 regla "Kafka UI (8090) desde $MI_IP"             --protocol tcp --port 8090 --cidr "$MI_IP/32"
-# Listener EXTERNAL de los tres brokers: solo el productor ms-pedidos (EC2 backend); nunca abierto a internet.
+# Listener EXTERNAL solo para ms-pedidos (EC2 backend), nunca desde internet.
 regla "Kafka (9092-9094) desde la EC2 backend"   --protocol tcp --port 9092-9094 --source-group "$EC2_SG_ID"
-# ms-analitica y ms-streaming-admin solo los llama el BFF (EC2 backend) por IP privada; no se exponen.
+# Los microservicios de streaming solo los llama el BFF por IP privada.
 regla "APIs 8085-8086 desde la EC2 backend (BFF)" --protocol tcp --port 8085-8086 --source-group "$EC2_SG_ID"
 
 log "Instancia"

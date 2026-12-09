@@ -7,11 +7,7 @@ import java.util.Optional;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Tabla de enrutamiento del BFF (bloque app.enrutamiento de application.yml): qué microservicio atiende
- * cada prefijo de ruta.
- *
- * @param timeout tiempo máximo de respuesta de un microservicio
- * @param rutas   prefijo de la ruta pública → URL base del microservicio
+ * Tabla de enrutamiento del BFF (app.enrutamiento): prefijo de ruta → URL del microservicio.
  */
 @ConfigurationProperties("app.enrutamiento")
 public record EnrutamientoProperties(Duration timeout, List<Ruta> rutas) {

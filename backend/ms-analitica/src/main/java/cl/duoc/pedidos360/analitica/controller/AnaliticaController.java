@@ -15,14 +15,7 @@ import cl.duoc.pedidos360.analitica.proyeccion.AgregadorVentas;
 import cl.duoc.pedidos360.analitica.proyeccion.SeguimientoPedidos;
 import cl.duoc.pedidos360.analitica.proyeccion.TableroVentas;
 
-/**
- * Lo que producen los consumidores, para el frontend (que lo consulta cada pocos segundos).
- * <pre>
- * GET /api/analitica/metricas              tablero de ventas de la última hora (ADMIN)
- * GET /api/analitica/seguimiento           pedidos recientes: los propios, o todos si es ADMIN
- * GET /api/analitica/seguimiento/{pedido}  línea de tiempo de un pedido (dueño o ADMIN)
- * </pre>
- */
+/** Expone las proyecciones: tablero de ventas (ADMIN) y seguimiento de pedidos (dueño o ADMIN). */
 @RestController
 @RequestMapping("/api/analitica")
 public class AnaliticaController {

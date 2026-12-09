@@ -26,10 +26,7 @@ import cl.duoc.pedidos360.streaming.dto.Respuestas.Publicado;
 import cl.duoc.pedidos360.streaming.exception.ClusterNoDisponibleException;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Publica eventos de prueba en pedidos.actividad para mostrar en vivo cada comportamiento de los consumidores.
- * Los pedidos de la demo usan ids 900000 en adelante y el cliente "demo", para no confundirse con los reales.
- */
+/** Publica eventos de prueba en pedidos.actividad (ids desde 900000, cliente "demo"). */
 @Service
 public class EventosDemoService {
 

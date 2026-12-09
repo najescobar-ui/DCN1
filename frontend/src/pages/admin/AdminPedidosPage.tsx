@@ -19,7 +19,7 @@ export function AdminPedidosPage() {
 
   const cargar = useCallback(() => {
     api.pedidos().then(setPedidos, () => setPedidos([]))
-    // Aggregated numbers come from the BFF (it calls both microservices).
+    // Los totales vienen del BFF (consulta ambos microservicios).
     api.resumen().then(setResumen, () => undefined)
   }, [])
 
@@ -53,7 +53,7 @@ export function AdminPedidosPage() {
       notify.ok(`${codigoPedido(pedido.id)} → ${ESTADO_LABEL[estado]}`)
       cargar()
     } catch {
-      // The interceptor already showed the error.
+      // El interceptor ya mostró el error.
     }
   }
 
@@ -63,7 +63,7 @@ export function AdminPedidosPage() {
       notify.ok(`${codigoPedido(pedido.id)}: pago marcado como ${estadoPago === 'PAGADO' ? 'pagado' : estadoPago.toLowerCase()}`)
       cargar()
     } catch {
-      // The interceptor already showed the error.
+      // El interceptor ya mostró el error.
     }
   }
 
@@ -184,7 +184,7 @@ export function AdminPedidosPage() {
                       disabled={SIGUIENTES[p.estado].length === 0}
                       onChange={(e) => cambiarEstado(p, e.target.value as EstadoPedido)}
                     >
-                      {/* Solo el estado actual y los siguientes válidos: el pedido no retrocede ni se salta pasos. */}
+                      {/* Solo el estado actual y los siguientes válidos. */}
                       {[p.estado, ...SIGUIENTES[p.estado]].map((e) => (
                         <option key={e} value={e}>
                           {ESTADO_LABEL[e]}

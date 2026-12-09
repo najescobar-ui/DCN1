@@ -22,17 +22,7 @@ import cl.duoc.pedidos360.mensajeria.service.RabbitAdminService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
-/**
- * Colas.
- * <pre>
- * GET    /api/mensajeria/queues                    lista con contadores
- * GET    /api/mensajeria/queues/{nombre}           detalle
- * POST   /api/mensajeria/queues                    crea (201)
- * DELETE /api/mensajeria/queues/{nombre}           elimina (204); ?soloSiVacia=false fuerza
- * DELETE /api/mensajeria/queues/{nombre}/messages  purga (200 con la cantidad)
- * POST   /api/mensajeria/queues/{nombre}/reprocess devuelve una DLQ a su cola de origen
- * </pre>
- */
+/** Colas: lista, detalle, creación, eliminación, purga y reproceso de DLQ. */
 @RestController
 @RequestMapping("/api/mensajeria/queues")
 public class ColaController {

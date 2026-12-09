@@ -9,10 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Mensaje no entregado que llegó a una DLQ. Lo registra el listener de la DLQ con el motivo que informa
- * RabbitMQ en el header x-death, y guarda lo necesario para reprocesarlo (exchange, routing key y cuerpo).
- */
+/** Mensaje recibido en una DLQ, con su motivo (x-death) y los datos para reprocesarlo. */
 @Entity
 @Table(name = "mensaje_fallido")
 public class MensajeFallido {

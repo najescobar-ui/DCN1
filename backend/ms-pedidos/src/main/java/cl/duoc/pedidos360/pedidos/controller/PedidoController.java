@@ -32,7 +32,7 @@ public class PedidoController {
         this.service = service;
     }
 
-    /** ADMIN sees every order; CLIENTE only their own. */
+    /** ADMIN ve todos los pedidos; CLIENTE solo los suyos. */
     @GetMapping
     public List<PedidoResponse> listar(JwtAuthenticationToken auth) {
         return service.listar(Usuario.from(auth));
@@ -57,7 +57,7 @@ public class PedidoController {
         return service.cambiarEstado(id, request.estado());
     }
 
-    /** For transfers and cash: an admin confirms the payment manually. */
+    /** Transferencia y efectivo: un admin confirma el pago a mano. */
     @PatchMapping("/{id}/pago")
     @PreAuthorize("hasRole('ADMIN')")
     public PedidoResponse cambiarEstadoPago(@PathVariable Long id, @Valid @RequestBody CambiarEstadoPagoRequest request) {

@@ -14,11 +14,8 @@ import cl.duoc.pedidos360.analitica.evento.ValidadorActividad;
 import cl.duoc.pedidos360.analitica.proyeccion.AgregadorVentas;
 
 /**
- * Grupo analitica-ventas sobre pedidos.actividad: un consumidor por partición. Valida el evento, lo suma a su
- * ventana (AgregadorVentas) y publica la métrica actualizada en ventas.metricas. No tiene lógica de negocio.
- *
- * El header x-simular-fallo (lo agrega ms-streaming-admin en la demo) simula que un recurso no responde, para
- * mostrar los reintentos y el paso a la DLT.
+ * Grupo analitica-ventas: valida el evento, lo suma a su ventana y publica la métrica en ventas.metricas.
+ * El header x-simular-fallo fuerza un fallo transitorio para la demo de reintentos y DLT.
  */
 @Component
 public class AnaliticaVentasListener {

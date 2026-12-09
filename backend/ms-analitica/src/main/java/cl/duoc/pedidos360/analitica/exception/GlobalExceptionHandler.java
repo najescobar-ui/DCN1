@@ -25,7 +25,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
-    /** El seguimiento de un pedido ajeno: se responde 403 (la regla del dueño la aplica el controlador). */
+    /** Pedido ajeno: responde 403. */
     @ExceptionHandler(AccessDeniedException.class)
     ProblemDetail prohibido(AccessDeniedException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());

@@ -18,8 +18,7 @@ spring:
       # El contenedor confirma el offset después de procesar cada lote, nunca antes (ack-mode abajo).
       enable-auto-commit: false
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      # ErrorHandlingDeserializer envuelve al de JSON: un mensaje ilegible no bloquea la partición, sino que
-      # llega al error handler, que lo manda al tópico de errores (.DLT).
+      # Un mensaje ilegible no bloquea la partición: pasa al manejo de errores y termina en la DLT.
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer

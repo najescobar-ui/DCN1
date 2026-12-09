@@ -20,10 +20,7 @@ import cl.duoc.pedidos360.notificaciones.mensajeria.ConfirmadorMensajes;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Registro y reproceso de los mensajes no entregados. Los listeners de las DLQ llaman a {@link #registrar}
- * con cada mensaje; el administrador puede reenviarlo a su exchange de origen con {@link #reprocesar}.
- */
+/** Registra los mensajes de las DLQ y permite reprocesarlos hacia su exchange de origen. */
 @Service
 public class MensajeFallidoService {
 
@@ -68,10 +65,7 @@ public class MensajeFallidoService {
         return repository.findTop200ByOrderByIdDesc();
     }
 
-    /**
-     * Reenvía el mensaje a su exchange y routing key de origen, sin los headers de la demostración, y lo
-     * marca como reprocesado. Si vuelve a fallar, llegará otra vez a la DLQ y quedará un registro nuevo.
-     */
+    /** Reenvía el mensaje a su exchange de origen sin headers de demo y lo marca reprocesado. */
     @Transactional
     public MensajeFallido reprocesar(Long id) {
         MensajeFallido fallido = repository.findById(id)

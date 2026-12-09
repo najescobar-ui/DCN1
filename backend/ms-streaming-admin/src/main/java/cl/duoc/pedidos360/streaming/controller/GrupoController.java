@@ -18,14 +18,7 @@ import cl.duoc.pedidos360.streaming.service.KafkaAdminService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
-/**
- * Consumer groups.
- * <pre>
- * GET  /api/streaming/groups               estado, miembros, tópicos y lag total de cada grupo
- * GET  /api/streaming/groups/{id}          miembros con sus particiones y lag por partición
- * POST /api/streaming/groups/{id}/offsets  mueve los offsets (INICIO, FIN o FECHA); el grupo debe estar detenido
- * </pre>
- */
+/** Consumer groups: lista con lag, detalle por partición y reset de offsets (grupo detenido). */
 @RestController
 @RequestMapping("/api/streaming/groups")
 public class GrupoController {

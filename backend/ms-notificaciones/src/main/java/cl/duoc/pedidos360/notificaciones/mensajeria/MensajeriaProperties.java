@@ -4,10 +4,7 @@ import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/**
- * Nombres de exchanges, colas y bindings leídos del bloque "mensajeria" de application.yml.
- * Es la única fuente de estos nombres en el microservicio.
- */
+/** Nombres de exchanges, colas y bindings del bloque mensajeria de application.yml. */
 @ConfigurationProperties("mensajeria")
 public record MensajeriaProperties(
         Exchanges exchanges,
@@ -18,37 +15,22 @@ public record MensajeriaProperties(
         boolean simularFallos,
         Retencion retencion) {
 
-    /**
-     * @param eventos  exchange topic con los hechos de negocio que publica ms-pedidos
-     * @param comandos exchange direct con trabajos dirigidos a un solo consumidor
-     * @param dlx      dead letter exchange: recibe lo rechazado por cualquiera de las colas
-     */
+    /** Exchange topic de eventos, direct de comandos y DLX compartido. */
     public record Exchanges(String eventos, String comandos, String dlx) {
     }
 
     public record Colas(Cola notificaciones, Cola comprobantes, Cola auditoria) {
     }
 
-    /**
-     * @param nombre      nombre de la cola
-     * @param routingKeys claves (o patrones, en un topic) con que la cola se enlaza a su exchange
-     */
+    /** Cola y las routing keys (o patrones) de su binding. */
     public record Cola(String nombre, List<String> routingKeys) {
     }
 
-    /**
-     * Políticas de retención y limpieza.
-     *
-     * @param principal límites de las colas de trabajo (lo que vence o desborda pasa a su DLQ)
-     * @param dlq       límites de las DLQ (lo que vence o desborda se elimina)
-     */
+    /** Retención: lo que vence en la cola principal pasa a la DLQ; en la DLQ se elimina. */
     public record Retencion(Limites principal, Limites dlq) {
     }
 
-    /**
-     * @param ttlMs       vida máxima de un mensaje en la cola (x-message-ttl)
-     * @param maxMensajes largo máximo de la cola (x-max-length, descartando el más antiguo)
-     */
+    /** TTL (x-message-ttl) y largo máximo (x-max-length) de la cola. */
     public record Limites(int ttlMs, int maxMensajes) {
     }
 

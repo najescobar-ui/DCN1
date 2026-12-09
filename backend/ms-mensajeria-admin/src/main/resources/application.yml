@@ -19,13 +19,13 @@ app:
 
 mensajeria:
   admin:
-    # API HTTP de management de RabbitMQ (listar colas con sus contadores, exchanges, bindings y nodos).
+    # API HTTP de management de RabbitMQ.
     management-url: ${RABBIT_MANAGEMENT_URL:http://localhost:15672}
     vhost: /
-    # Sufijo con que se nombra la DLQ de una cola creada con conDlq=true, y el DLX que la alimenta.
+    # Sufijo de las DLQ creadas con conDlq=true y el DLX que las alimenta.
     sufijo-dlq: .dlq
     dlx: pedidos.dlx
-    # Topología de la que depende el sistema: se puede ver y purgar, pero no eliminar desde la API.
+    # Topología del sistema: se puede ver y purgar, no eliminar.
     protegidos:
       - pedidos.eventos
       - pedidos.comandos
@@ -40,7 +40,7 @@ mensajeria:
     prefijo-reservado: amq.
     # Máximo de mensajes que mueve una operación de reproceso de DLQ.
     max-reproceso: 500
-    # Headers de demostración (ver ms-notificaciones) que se quitan al reprocesar una DLQ.
+    # Headers de la demo que se quitan al reprocesar una DLQ.
     headers-demo:
       - x-simular-fallo
 

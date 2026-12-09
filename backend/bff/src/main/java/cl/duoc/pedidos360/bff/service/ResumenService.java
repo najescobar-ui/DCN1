@@ -35,7 +35,7 @@ public class ResumenService {
                 strip(authorities, "ROLE_"), strip(authorities, "SCOPE_"), jwt.getIssuedAt(), jwt.getExpiresAt());
     }
 
-    /** Aggregates both microservices into a single call for the dashboard. */
+    /** Junta ambos microservicios en una sola llamada para el dashboard. */
     public ResumenResponse resumen(JwtAuthenticationToken auth) {
         List<ProductoDto> productos = backend.productos();
         List<PedidoDto> pedidos = backend.pedidos();

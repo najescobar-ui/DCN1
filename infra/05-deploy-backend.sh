@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates the per-service databases, writes the runtime env file on EC2 and deploys the jars.
+# Crea las BD por servicio, escribe el env en la EC2 y despliega los jars.
 source "$(dirname "$0")/lib.sh"
 export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}
 

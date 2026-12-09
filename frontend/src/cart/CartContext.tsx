@@ -14,13 +14,13 @@ function load(key: string): CartState {
   }
 }
 
-/** Shopping cart kept in the browser, one per signed-in user. Prices are recalculated by the backend. */
+/** Carrito en el navegador, uno por usuario; el backend recalcula los precios. */
 export function CartProvider({ children }: { children: ReactNode }) {
   const { claims } = useSession()
   const key = `p360.cart.${claims?.sub ?? 'anon'}`
   const [state, setState] = useState<{ key: string; cart: CartState }>(() => ({ key, cart: load(key) }))
 
-  // Switch carts when the signed-in user changes.
+  // Cambia de carrito cuando cambia el usuario.
   const cart = state.key === key ? state.cart : load(key)
   if (state.key !== key) {
     setState({ key, cart })
@@ -30,7 +30,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(state.key, JSON.stringify(state.cart))
     } catch {
-      // Storage unavailable (private mode): the cart just won't persist.
+      // Sin storage (modo privado): el carrito no persiste.
     }
   }, [state])
 

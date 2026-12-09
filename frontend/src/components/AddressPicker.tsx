@@ -15,13 +15,13 @@ interface Props {
 const SANTIAGO: L.LatLngExpression = [-33.4489, -70.6693]
 const pinIcon = L.divIcon({ className: 'map-pin', html: '<span></span>', iconSize: [28, 28], iconAnchor: [14, 28] })
 
-/** Address input with suggestions (Photon / OpenStreetMap) and a map with a draggable pin. */
+/** Dirección con sugerencias (Photon / OpenStreetMap) y mapa con pin arrastrable. */
 export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
   const [texto, setTexto] = useState(direccion)
   const [sugerencias, setSugerencias] = useState<Lugar[]>([])
   const [abierto, setAbierto] = useState(false)
   const [buscando, setBuscando] = useState(false)
-  // Last address chosen from the list or the map; typing that exact text again does not search.
+  // Última dirección elegida; si se vuelve a escribir igual, no busca.
   const [seleccion, setSeleccion] = useState(direccion)
   const [aviso, setAviso] = useState<string | null>(null)
   const textoRef = useRef(texto)
@@ -32,7 +32,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
   const onChangeRef = useRef(onChange)
   onChangeRef.current = onChange
 
-  // Map setup (once).
+  // Configura el mapa (una vez).
   useEffect(() => {
     if (!mapEl.current || map.current) return
     const m = L.map(mapEl.current, { zoomControl: true, attributionControl: true }).setView(
@@ -40,7 +40,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
       lat != null ? 16 : 11,
     )
     if (config.mapboxToken) {
-      // Mapbox dark style as raster tiles (free tier: 200k tile requests/month).
+      // Estilo oscuro de Mapbox como tiles raster (gratis hasta 200k al mes).
       L.tileLayer(`https://api.mapbox.com/styles/v1/mapbox/dark-v11/tiles/512/{z}/{x}/{y}@2x?access_token=${config.mapboxToken}`, {
         tileSize: 512,
         zoomOffset: -1,
@@ -49,7 +49,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
           '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/">Improve this map</a>',
       }).addTo(m)
     } else {
-      // OpenStreetMap standard tiles (free, attribution required); darkened with CSS to match the theme.
+      // Tiles estándar de OSM (gratis, con atribución), oscurecidos por CSS.
       mapEl.current.classList.add('map-osm')
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -58,7 +58,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
     }
     const mk = L.marker(lat != null && lon != null ? [lat, lon] : SANTIAGO, { draggable: true, icon: pinIcon })
     if (lat != null) mk.addTo(m)
-    // Dragging only adjusts the point on the map; the address the user typed is kept.
+    // Arrastrar solo mueve el punto; se mantiene la dirección escrita.
     mk.on('dragend', async () => {
       const { lat: la, lng: lo } = mk.getLatLng()
       let actual = textoRef.current.trim()
@@ -80,7 +80,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Suggestions while typing (debounced, cancels the previous request).
+  // Sugerencias al escribir (con debounce, cancela la anterior).
   useEffect(() => {
     const q = texto.trim()
     if (q.length < 4 || q === seleccion) {
@@ -94,7 +94,7 @@ export function AddressPicker({ direccion, lat, lon, onChange }: Props) {
         setSugerencias(await buscarDirecciones(q, ctrl.signal))
         setAbierto(true)
       } catch {
-        // Aborted or offline: keep the typed text.
+        // Abortado o sin red: se mantiene el texto.
       } finally {
         setBuscando(false)
       }

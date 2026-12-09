@@ -1,10 +1,10 @@
 package cl.duoc.pedidos360.pedidos.model;
 
 public enum MetodoPago {
-    /** Credit/debit card through Transbank Webpay Plus. */
+    /** Tarjeta vía Webpay Plus. */
     TARJETA,
-    /** Bank transfer; the customer sends the receipt and an admin confirms it. */
+    /** Transferencia; un admin confirma el comprobante. */
     TRANSFERENCIA,
-    /** Cash on delivery. */
+    /** Efectivo contra entrega. */
     EFECTIVO
 }

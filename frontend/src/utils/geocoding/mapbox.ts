@@ -1,4 +1,4 @@
-/** Mapbox Geocoding API v6 (free tier: 100k requests/month). Returns suggestions with coordinates. */
+/** Mapbox Geocoding API v6 (gratis hasta 100k al mes): sugerencias con coordenadas. */
 import type { Lugar } from './index'
 
 const BASE = 'https://api.mapbox.com/search/geocode/v6'

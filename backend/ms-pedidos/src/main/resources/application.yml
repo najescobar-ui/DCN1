@@ -4,7 +4,7 @@ server:
 spring:
   application:
     name: ms-pedidos
-  # Local default: in-memory H2. In AWS set DB_URL/DB_USER/DB_PASSWORD to the RDS PostgreSQL instance.
+  # Local: H2 en memoria. En AWS, DB_URL/DB_USER/DB_PASSWORD apuntan al PostgreSQL de RDS.
   datasource:
     url: ${DB_URL:jdbc:h2:mem:pedidos;DB_CLOSE_DELAY=-1}
     username: ${DB_USER:sa}
@@ -28,14 +28,14 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      # La escritura se confirma cuando la tienen todas las réplicas en sincronía (al menos 2, por min.insync.replicas).
+      # Confirma cuando la tienen todas las réplicas en sincronía (mín. 2).
       acks: all
       properties:
-        # Sin duplicados ni desorden por reintentos del productor dentro de una partición.
+        # Sin duplicados ni desorden por reintentos.
         enable.idempotence: true
-        # El consumidor declara la clase que espera; no se mandan headers de tipo de Java.
+        # Sin headers de tipo Java; el consumidor define la clase.
         spring.json.add.type.headers: false
-        # Si los brokers no responden, el envío se rinde rápido en vez de colgar la petición del cliente.
+        # Si los brokers no responden, falla rápido sin colgar la petición.
         max.block.ms: 3000
         delivery.timeout.ms: 30000
         request.timeout.ms: 10000
@@ -48,22 +48,21 @@ app:
       client-ids: ${COGNITO_CLIENT_ID:CHANGEME}
       default-role: CLIENTE
 
-  # Internal URL of ms-productos (same EC2 host in AWS).
+  # URL interna de ms-productos (misma EC2 en AWS).
   productos-url: ${PRODUCTOS_URL:http://localhost:8081}
 
   pagos:
-    # Comma separated; the first one is the default return target after Webpay.
+    # Separados por coma; el primero es el retorno por defecto tras Webpay.
     frontend-origins: ${FRONTEND_ORIGINS:http://localhost:4200}
     webpay:
-      # Transbank integration (sandbox) environment. The commerce code and key below are the public
-      # test credentials published by Transbank; production values must come from the environment.
+      # Integración (sandbox) de Transbank con credenciales públicas de prueba.
+      # En producción vienen del entorno.
       base-url: ${WEBPAY_BASE_URL:https://webpay3gint.transbank.cl}
       commerce-code: ${WEBPAY_COMMERCE_CODE:597055555532}
       api-key: ${WEBPAY_API_KEY:579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C}
       return-url: ${WEBPAY_RETURN_URL:http://localhost:8082/api/pagos/webpay/retorno}
 
-# Streaming (ver StreamingProperties y PublicadorEventosKafka). La definición del tópico (particiones, réplicas,
-# retención) la declara ms-analitica, que es quien lo consume.
+# Streaming Kafka; el tópico lo declara ms-analitica, que lo consume.
 streaming:
   habilitado: ${KAFKA_HABILITADO:true}
   topico: pedidos.actividad
@@ -81,7 +80,7 @@ mensajeria:
     generar-comprobante: comprobante.generar
 
 management:
-  # La salud de ms-pedidos no depende de RabbitMQ: si la mensajería cae, los pedidos siguen funcionando.
+  # La salud no depende de RabbitMQ: sin mensajería los pedidos siguen funcionando.
   health:
     rabbit:
       enabled: false

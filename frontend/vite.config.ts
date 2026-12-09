@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 4200,
     strictPort: true,
-    // Local development: same paths as API Gateway, served by the Spring Boot services.
+    // Desarrollo local: mismas rutas que API Gateway, servidas por los servicios Spring Boot.
     proxy: {
       '/api/bff': 'http://localhost:8080',
       '/api/productos': 'http://localhost:8081',

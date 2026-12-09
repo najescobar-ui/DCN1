@@ -3,10 +3,7 @@ import { config } from '../config'
 
 const { authority, domain, clientId, scope } = config.cognito
 
-/**
- * Authorization Code + PKCE: oidc-client-ts generates code_verifier/code_challenge (S256),
- * state and nonce, and validates state, nonce and the ID token on the callback.
- */
+/** Authorization Code + PKCE (S256); oidc-client-ts valida state, nonce e ID token. */
 const settings: UserManagerSettings = {
   authority,
   client_id: clientId,
@@ -14,17 +11,14 @@ const settings: UserManagerSettings = {
   post_logout_redirect_uri: window.location.origin,
   response_type: 'code',
   scope,
-  // Renews the access token with the refresh token before it expires.
+  // Renueva el access token con el refresh token antes de que expire.
   automaticSilentRenew: true,
   userStore: new WebStorageStateStore({ store: window.sessionStorage }),
 }
 
 export const userManager = new UserManager(settings)
 
-/**
- * Same client and PKCE flow, but the authorize request is sent to the hosted UI sign-up page.
- * The callback is processed by the main userManager (shared state store).
- */
+/** Mismo cliente y flujo PKCE, pero hacia la página de registro del hosted UI. */
 export const signupManager = new UserManager({
   ...settings,
   metadata: {
@@ -36,22 +30,16 @@ export const signupManager = new UserManager({
   },
 })
 
-/** Random value for the OIDC nonce (32 bytes, hex). */
+/** Valor aleatorio para el nonce OIDC (32 bytes en hex). */
 export function nuevoNonce(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32))
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-/**
- * Arguments for every authorize request. oidc-client-ts only sends a nonce when one is given;
- * with it, the library checks that the ID token carries the same nonce (replay protection).
- */
+/** Fuerza el envío del nonce para validarlo en el ID token (anti-replay). */
 export const signinArgs = (returnTo?: string) => ({ state: { returnTo }, nonce: nuevoNonce() })
 
-/**
- * Set while signing out, so route guards do not start a new login in the moment between
- * clearing the local session and leaving for Cognito's /logout.
- */
+/** Activo durante el logout, para que las guardas no inicien otro login antes de ir a /logout. */
 let signingOut = false
 export const isSigningOut = () => signingOut
 
@@ -61,7 +49,7 @@ export async function signOut(): Promise<void> {
   window.location.assign(cognitoLogoutUrl())
 }
 
-/** Cognito does not publish end_session_endpoint, so its /logout endpoint is called explicitly. */
+/** Cognito no publica end_session_endpoint: se llama a /logout directo. */
 export function cognitoLogoutUrl(): string {
   const params = new URLSearchParams({ client_id: clientId, logout_uri: window.location.origin })
   return `${domain}/logout?${params}`

@@ -10,7 +10,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
-/** Forwards the caller's access token to downstream microservices. */
+/** Reenvía el access token del usuario a los microservicios. */
 public class TokenRelayInterceptor implements ClientHttpRequestInterceptor {
 
     @Override
